@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>رحلة التطور والقوة — 12 مرحلة</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f5f2eb;
+            --bg-secondary: #ebe6db;
+            --bg-radial: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.92) 0%, rgba(235,230,219,0.75) 100%);
+            --paper-line: rgba(0, 0, 0, 0.012);
+            --text-primary: #1b1917;
+            --text-secondary: #57534e;
+            --text-muted: #78716c;
+            --surface-glass: rgba(255, 253, 249, 0.78);
+            --surface-card: rgba(255, 252, 246, 0.92);
+            --border-subtle: rgba(27, 25, 23, 0.12);
+            --border-strong: rgba(27, 25, 23, 0.28);
+            --btn-primary-bg: #1c1917;
+            --btn-primary-text: #fafaf9;
+            --accent-gold: #b45309;
+            --shadow-soft: 0 12px 32px -8px rgba(28, 25, 23, 0.14);
+        }
+
+        body.dark-theme {
+            --bg-primary: #0f1014;
+            --bg-secondary: #171920;
+            --bg-radial: radial-gradient(circle at 50% 35%, rgba(30, 34, 46, 0.88) 0%, rgba(12, 13, 18, 0.98) 100%);
+            --paper-line: rgba(255, 255, 255, 0.014);
+            --text-primary: #f5f5f4;
+            --text-secondary: #a8a29e;
+            --text-muted: #78716c;
+            --surface-glass: rgba(24, 26, 34, 0.78);
+            --surface-card: rgba(22, 24, 31, 0.94);
+            --border-subtle: rgba(245, 245, 244, 0.11);
+            --border-strong: rgba(245, 245, 244, 0.26);
+            --btn-primary-bg: #f5f5f4;
+            --btn-primary-text: #0f1014;
+            --accent-gold: #f59e0b;
+            --shadow-soft: 0 16px 40px -8px rgba(0, 0, 0, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--bg-primary);
+            background-image:
+                var(--bg-radial),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, var(--paper-line) 2px, var(--paper-line) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, var(--paper-line) 2px, var(--paper-line) 4px);
+            color: var(--text-primary);
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.45s ease, color 0.45s ease;
+        }
+
+        .font-literary {
+            font-family: 'Amiri', serif;
+        }
+
+        .glass-panel {
+            background: var(--surface-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary {
+            background: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+            border: 1px solid var(--btn-primary-bg);
+            min-height: 46px;
+            transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-soft);
+        }
+        .btn-primary:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        .btn-primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-glass {
+            background: var(--surface-glass);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            min-height: 44px;
+            transition: all 0.2s ease;
+        }
+        .btn-glass:hover:not(:disabled) {
+            border-color: var(--border-strong);
+            transform: translateY(-1px);
+        }
+        .btn-glass:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        @keyframes transformBurst {
+            0% { transform: scale(0.6); opacity: 0; }
+            45% { transform: scale(1.12); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .anim-transform-in {
+            animation: transformBurst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .water-vessel {
+            position: relative;
+            width: min(74vw, 310px);
+            height: min(74vw, 310px);
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(148, 163, 184, 0.45);
+            box-shadow:
+                inset 0 10px 28px rgba(255, 255, 255, 0.35),
+                inset 0 -18px 34px rgba(15, 23, 42, 0.25),
+                0 20px 50px -12px rgba(14, 165, 233, 0.28);
+            background: radial-gradient(circle at 32% 25%, rgba(255,255,255,0.22), rgba(148,163,184,0.08) 65%, rgba(15,23,42,0.14));
+            isolation: isolate;
+        }
+        body.dark-theme .water-vessel {
+            border-color: rgba(186, 230, 253, 0.28);
+            box-shadow:
+                inset 0 10px 28px rgba(255, 255, 255, 0.14),
+                inset 0 -22px 38px rgba(0, 0, 0, 0.55),
+                0 22px 55px -10px rgba(56, 189, 248, 0.24);
+        }
+        .water-vessel-gloss {
+            position: absolute;
+            inset: 6%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.05) 36%, transparent 60%);
+            pointer-events: none;
+            z-index: 3;
+        }
+        .water-vessel-rim {
+            position: absolute;
+            top: 8%;
+            left: 14%;
+            width: 22%;
+            height: 11%;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.42);
+            transform: rotate(-28deg);
+            filter: blur(1px);
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+
+        .view-section { display: none; }
+        .view-section.active { display: flex; }
+
+        .d-shape-history {
+            border-radius: 22px 84px 84px 22px;
+            padding: 16px 20px 16px 34px;
+            border: 1px solid var(--border-strong);
+            background: linear-gradient(135deg, var(--surface-glass), var(--bg-primary));
+            box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.22s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+        }
+        @media (min-width: 640px) {
+            .d-shape-history {
+                border-radius: 26px 128px 128px 26px;
+                padding: 20px 24px 20px 48px;
+            }
+        }
+        .hist-fade-swap {
+            animation: histFadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes histFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .smart-progress-fill {
+            transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 12px rgba(14, 165, 233, 0.35);
+        }
+        .interactive-press {
+            transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .interactive-press:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hist-fade-swap, .smart-progress-fill {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== 1. شاشة المقدمة والتعريف (Onboarding Intro) ==================== -->
+    <section id="view-intro" class="view-section active flex-col items-center justify-center min-h-screen px-4 py-8 text-center">
+        <div class="glass-panel max-w-xl w-full rounded-3xl p-6 sm:p-9">
+            <div id="intro-preview-art" class="w-44 h-48 mx-auto mb-3 flex items-center justify-center"></div>
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-3 border" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+                رحلة التطور والقوة — 12 مرحلة
+            </span>
+            <h1 class="font-literary text-3xl sm:text-4xl font-bold mb-3 leading-snug">
+                من الظل الباهت إلى القمة الأسطورية
+            </h1>
+            <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--text-secondary);">
+                هنا لا تسجّل مهامًا عابرة، بل تصنع تطورك بيديك. تبدأ الرحلة بشخصية ضعيفة ومشوّشة لم تكتشف قوتها بعد، ومع كل يوم تلتزم فيه بأهدافك وساعات مذاكرتك الفعلية، تتجسد قوتك في هيئة أرقى وأقوى عبر 12 مرحلة متدرجة.
+            </p>
+            <div class="grid grid-cols-3 gap-2.5 text-xs mb-7">
+                <div class="rounded-2xl p-3 border" style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                    <div class="font-bold text-sm mb-0.5">المراحل 1–4</div>
+                    <div style="color: var(--text-muted);">3 أيام متتالية لكل مرحلة</div>
+                </div>
+                <div class="rounded-2xl p-3 border" style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                    <div class="font-bold text-sm mb-0.5">المراحل 5–8</div>
+                    <div style="color: var(--text-muted);">5 أيام متتالية لكل مرحلة</div>
+                </div>
+                <div class="rounded-2xl p-3 border" style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                    <div class="font-bold text-sm mb-0.5">المراحل 9–12</div>
+                    <div style="color: var(--text-muted);">7 أيام متتالية لكل مرحلة</div>
+                </div>
+            </div>
+            <button id="intro-start-setup-btn" type="button" class="btn-primary w-full py-3.5 rounded-full text-base sm:text-lg font-bold cursor-pointer">
+                ابدأ إعداد المراحل الاثنتي عشرة
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== 2. معالج إعداد المراحل (Setup Wizard 1 → 12 + Review) ==================== -->
+    <section id="view-setup" class="view-section flex-col items-center min-h-screen px-4 py-6 sm:py-8">
+        <div class="w-full max-w-2xl">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="font-literary text-2xl sm:text-3xl font-bold" id="setup-stage-title">إعداد المرحلة الأولى</h2>
+                    <p class="text-xs sm:text-sm" id="setup-stage-subtitle" style="color: var(--text-secondary);"></p>
+                </div>
+                <span id="setup-step-badge" class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full border shrink-0" style="border-color: var(--border-strong); background: var(--surface-glass);">
+                    1 / 12
+                </span>
+            </div>
+
+            <div id="setup-progress-dots" class="grid grid-cols-12 gap-1.5 mb-5"></div>
+
+            <div id="setup-stage-form-card" class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+                <div class="flex items-center gap-4 pb-4 border-b" style="border-color: var(--border-subtle);">
+                    <div id="setup-stage-mini-art" class="w-24 h-28 shrink-0 flex items-center justify-center rounded-2xl border" style="border-color: var(--border-subtle); background: var(--bg-primary);"></div>
+                    <div>
+                        <div class="text-xs font-bold mb-1" style="color: var(--text-muted);" id="setup-required-days-label">مدة المرحلة: 3 أيام متتالية</div>
+                        <p class="text-xs sm:text-sm leading-relaxed" id="setup-stage-lore" style="color: var(--text-secondary);"></p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl p-4 border" style="border-color: var(--border-strong); background: var(--bg-primary);">
+                    <label for="setup-daily-hours-input" class="block text-sm font-bold mb-1.5">
+                        هدف المذاكرة اليومي (إلزامي) <span class="text-red-500">*</span>
+                    </label>
+                    <p class="text-xs mb-2.5" style="color: var(--text-muted);">
+                        عدد ساعات المذاكرة اليومية المطلوب تحقيقها من جلسات المؤقت الفعلي لاحتساب اليوم:
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <input id="setup-daily-hours-input" type="number" min="0.5" max="16" step="0.5" value="2" class="w-28 rounded-xl px-3.5 py-2.5 text-base font-bold text-center border outline-none" style="background: var(--surface-card); border-color: var(--border-strong); color: var(--text-primary);" dir="ltr">
+                        <span class="text-sm font-medium" style="color: var(--text-secondary);">ساعة يوميًا</span>
+                    </div>
+                    <p id="setup-hours-error" class="text-xs text-red-500 mt-1.5 hidden"></p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold mb-1.5">شروط وأهداف الانتقال للمرحلة التالية</label>
+                    <div class="flex items-center gap-2 mb-3">
+                        <input id="setup-new-goal-input" type="text" maxlength="140" placeholder="أضف هدفًا أو شرطًا (مثال: إنهاء ورد المراجعة اليومي)" class="flex-1 rounded-2xl px-4 py-3 text-sm border outline-none" style="background: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);">
+                        <button id="setup-add-goal-btn" type="button" class="btn-primary px-5 rounded-2xl text-sm font-bold cursor-pointer shrink-0">
+                            إضافة
+                        </button>
+                    </div>
+                    <p id="setup-goals-error" class="text-xs text-red-500 mb-2 hidden"></p>
+                    <div id="setup-goals-list" class="space-y-2 max-h-60 overflow-y-auto custom-scroll pr-1"></div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2">
+                    <button id="setup-prev-btn" type="button" class="btn-glass px-5 py-3 rounded-full text-sm font-medium cursor-pointer">
+                        السابق
+                    </button>
+                    <button id="setup-next-btn" type="button" class="btn-primary flex-1 py-3 rounded-full text-sm sm:text-base font-bold cursor-pointer">
+                        حفظ والانتقال للمرحلة التالية
+                    </button>
+                </div>
+            </div>
+
+            <div id="setup-review-card" class="glass-panel rounded-3xl p-5 sm:p-7 hidden space-y-5">
+                <div class="text-center pb-3 border-b" style="border-color: var(--border-subtle);">
+                    <h3 class="font-literary text-2xl sm:text-3xl font-bold mb-1">مراجعة خريطة الرحلة</h3>
+                    <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+                        راجع أهداف وساعات كل مرحلة من المراحل الاثنتي عشرة قبل انطلاق رحلتك الفعلية.
+                    </p>
+                </div>
+                <div id="setup-review-list" class="space-y-3 max-h-[56vh] overflow-y-auto custom-scroll pr-1"></div>
+                <div class="flex items-center justify-between gap-3 pt-2">
+                    <button id="setup-review-back-btn" type="button" class="btn-glass px-5 py-3 rounded-full text-sm font-medium cursor-pointer">
+                        تعديل المرحلة 12
+                    </button>
+                    <button id="setup-launch-journey-btn" type="button" class="btn-primary flex-1 py-3.5 rounded-full text-base font-bold cursor-pointer">
+                        ابدأ الرحلة الفعلية الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. الشاشة الرئيسية للرحلة (Main Home Screen) ==================== -->
+    <section id="view-home" class="view-section flex-col min-h-screen w-full">
+        <header class="w-full max-w-4xl mx-auto flex items-center justify-between gap-2 px-4 pt-4 pb-2">
+            <div class="flex items-center gap-2">
+                <button id="home-theme-btn" type="button" class="btn-glass w-11 h-11 rounded-full flex items-center justify-center cursor-pointer" title="الوضع الليلي والنهاري" aria-label="تبديل المظهر">
+                    <svg id="home-icon-moon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <svg id="home-icon-sun" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+                </button>
+                <button id="home-stages-map-btn" type="button" class="btn-glass px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    المراحل الـ 12
+                </button>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="home-history-btn" type="button" class="btn-glass px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    السجل والإحصائيات
+                </button>
+                <button id="home-settings-btn" type="button" class="btn-glass px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    الإعدادات
+                </button>
+            </div>
+        </header>
+
+        <div id="home-alert-banner" class="hidden w-full max-w-2xl mx-auto px-4 mt-2">
+            <div class="rounded-2xl p-3.5 border flex items-start justify-between gap-3 text-xs sm:text-sm" style="background: rgba(220, 38, 38, 0.1); border-color: rgba(220, 38, 38, 0.35); color: #dc2626;">
+                <p id="home-alert-text" class="leading-relaxed font-medium"></p>
+                <button id="home-alert-dismiss-btn" type="button" class="px-2 py-0.5 rounded-lg font-bold cursor-pointer">✕</button>
+            </div>
+        </div>
+
+        <main class="flex-1 w-full max-w-4xl mx-auto flex flex-col items-center justify-between px-3 sm:px-6 pb-7 pt-1">
+            <div class="text-center mb-0.5 z-10">
+                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-1 opacity-85" style="color: var(--text-secondary);">
+                    <span id="home-stage-number-label">المرحلة 1 من 12</span>
+                    <span>•</span>
+                    <span id="home-streak-label">أيام مكتملة: 0 / 3</span>
+                    <span>•</span>
+                    <span id="home-intra-stage-label">طاقة المرحلة: 0%</span>
+                </div>
+                <h1 id="home-stage-name" class="font-literary text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide"></h1>
+                <p id="home-days-remaining" class="text-xs mt-0.5" style="color: var(--text-muted);"></p>
+            </div>
+
+            <div class="w-full flex-1 flex items-center justify-center relative my-1">
+                <div id="home-character-stage" class="w-full max-w-[490px] sm:max-w-[560px] h-[350px] sm:h-[430px] md:h-[460px] flex items-center justify-center"></div>
+            </div>
+
+            <div class="glass-panel w-full max-w-xl rounded-3xl p-4 sm:p-5 space-y-3.5 z-10">
+                <div class="rounded-2xl p-3.5 border space-y-2.5" style="background: var(--bg-primary); border-color: var(--border-subtle);">
+                    <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                        <span class="font-bold">تقدم خطة المرحلة والوقت المطلوب</span>
+                        <span id="home-plan-percent" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full" style="background: rgba(14,165,233,0.14); color: #0ea5e9;" dir="ltr">0%</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full overflow-hidden" style="background: var(--bg-secondary);">
+                        <div id="home-daily-study-bar" class="smart-progress-fill h-full rounded-full" style="width: 0%; background: linear-gradient(90deg, #0284c7, #38bdf8);"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center pt-0.5">
+                        <div class="rounded-xl p-2 border" style="border-color: var(--border-subtle); background: var(--surface-glass);">
+                            <div class="text-[11px]" style="color: var(--text-muted);">الأيام المتبقية</div>
+                            <div id="home-plan-days-left" class="text-xs sm:text-sm font-extrabold mt-0.5">—</div>
+                        </div>
+                        <div class="rounded-xl p-2 border" style="border-color: var(--border-subtle); background: var(--surface-glass);">
+                            <div class="text-[11px]" style="color: var(--text-muted);">المنجز / المطلوب</div>
+                            <div id="home-daily-study-ratio" class="text-xs sm:text-sm font-extrabold mt-0.5" dir="ltr">0.00 / 2.00 h</div>
+                        </div>
+                        <div class="rounded-xl p-2 border" style="border-color: var(--border-subtle); background: var(--surface-glass);">
+                            <div class="text-[11px]" style="color: var(--text-muted);">الوقت المتبقي</div>
+                            <div id="home-plan-time-left" class="text-xs sm:text-sm font-extrabold mt-0.5" dir="ltr">2.00 h</div>
+                        </div>
+                    </div>
+                    <div id="home-plan-dates-line" class="text-[11px] text-center" style="color: var(--text-muted);"></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs sm:text-sm font-bold" style="color: var(--text-secondary);">أهداف اليوم للانتقال والتثبيت:</span>
+                        <span id="home-today-qualify-status" class="text-xs font-bold"></span>
+                    </div>
+                    <div id="home-goals-list" class="space-y-2 max-h-44 overflow-y-auto custom-scroll pr-1"></div>
+                </div>
+
+                <button id="home-start-study-btn" type="button" class="btn-primary w-full py-3.5 sm:py-4 rounded-full text-base sm:text-lg font-bold cursor-pointer">
+                    ابدأ جلسة المذاكرة
+                </button>
+            </div>
+        </main>
+    </section>
+
+    <!-- ==================== 4. شاشة المذاكرة ومؤقت الماء (Water Timer Screen) ==================== -->
+    <section id="view-timer" class="view-section flex-col justify-between min-h-screen w-full px-4 py-5">
+        <header class="w-full max-w-3xl mx-auto flex items-center justify-between gap-2">
+            <button id="timer-back-home-btn" type="button" class="btn-glass px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                العودة للرحلة
+            </button>
+            <div id="timer-subject-pill" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border flex items-center gap-2" style="background: var(--surface-glass); border-color: var(--border-subtle);">
+                <span id="timer-subject-dot" class="w-2.5 h-2.5 rounded-full inline-block"></span>
+                <span id="timer-subject-label">جلسة عامة</span>
+            </div>
+        </header>
+
+        <div id="timer-prestart-panel" class="w-full max-w-md mx-auto my-auto glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="text-center">
+                <h2 class="font-literary text-2xl sm:text-3xl font-bold mb-1">إعداد جلسة المذاكرة</h2>
+                <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">حدد المادة ومدة الجلسة بحرية؛ الماء سيرتفع مع كل ثانية تركيز.</p>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label class="text-xs sm:text-sm font-bold">المادة الدراسية</label>
+                    <button id="timer-manage-subjects-btn" type="button" class="text-xs underline cursor-pointer" style="color: var(--text-secondary);">إدارة المواد</button>
+                </div>
+                <div id="timer-subjects-chips" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+                <label class="block text-xs sm:text-sm font-bold mb-2">مدة الجلسة (بالدقائق)</label>
+                <div class="grid grid-cols-4 gap-2 mb-2.5">
+                    <button type="button" data-mins="15" class="timer-preset-btn btn-glass py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">15 د</button>
+                    <button type="button" data-mins="25" class="timer-preset-btn btn-glass py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">25 د</button>
+                    <button type="button" data-mins="45" class="timer-preset-btn btn-glass py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">45 د</button>
+                    <button type="button" data-mins="60" class="timer-preset-btn btn-glass py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">60 د</button>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <input id="timer-custom-minutes-input" type="number" min="1" max="480" value="45" class="w-28 rounded-xl px-3.5 py-2.5 text-base font-bold text-center border outline-none" style="background: var(--bg-primary); border-color: var(--border-strong); color: var(--text-primary);" dir="ltr">
+                    <span class="text-sm" style="color: var(--text-secondary);">دقيقة (قصيرة أو طويلة بحرية)</span>
+                </div>
+            </div>
+
+            <div class="rounded-2xl p-3.5 text-center border" style="background: var(--bg-primary); border-color: var(--border-subtle);">
+                <p id="timer-pre-quote" class="font-literary text-lg leading-relaxed"></p>
+            </div>
+
+            <button id="timer-start-session-btn" type="button" class="btn-primary w-full py-3.5 rounded-full text-base sm:text-lg font-bold cursor-pointer">
+                بدء الجلسة
+            </button>
+        </div>
+
+        <div id="timer-active-panel" class="hidden flex-1 flex-col items-center justify-center gap-6 my-auto">
+            <div class="water-vessel flex items-center justify-center">
+                <canvas id="water-canvas" class="absolute inset-0 w-full h-full z-1"></canvas>
+                <div class="water-vessel-gloss"></div>
+                <div class="water-vessel-rim"></div>
+                <div class="relative z-10 text-center px-3 select-none">
+                    <div id="water-timer-readout" class="text-4xl sm:text-5xl font-extrabold tracking-wider drop-shadow-sm" dir="ltr">00:00:00</div>
+                    <div id="water-timer-target-label" class="text-xs sm:text-sm font-medium mt-1.5 opacity-85" dir="ltr">الهدف: 45:00</div>
+                    <div id="water-overtime-badge" class="hidden mt-2 inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300" dir="ltr">
+                        وقت إضافي: +00:00
+                    </div>
+                </div>
+            </div>
+
+            <div id="timer-goal-alert" class="hidden px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                اكتمل وقت الجلسة المحدد! يمكنك التوقف الآن أو الاستمرار في المذاكرة.
+            </div>
+
+            <p id="timer-live-quote" class="font-literary text-xl sm:text-2xl text-center max-w-md px-3 leading-relaxed"></p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-md">
+                <button id="timer-pause-resume-btn" type="button" class="btn-glass px-7 py-3 rounded-full text-sm sm:text-base font-bold cursor-pointer">
+                    إيقاف مؤقت
+                </button>
+                <button id="timer-finish-btn" type="button" class="btn-primary px-8 py-3 rounded-full text-sm sm:text-base font-bold cursor-pointer">
+                    إنهاء وحفظ الجلسة
+                </button>
+            </div>
+        </div>
+
+        <div class="h-2"></div>
+    </section>
+
+    <!-- ==================== 5. النوافذ المنبثقة ==================== -->
+
+    <div id="modal-transformation" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(8, 10, 15, 0.86); backdrop-filter: blur(10px);">
+        <div class="glass-panel max-w-md w-full rounded-3xl p-6 sm:p-8 text-center text-white border-amber-400/40" style="background: rgba(18, 20, 28, 0.94);">
+            <div class="text-xs font-bold tracking-widest text-amber-300 mb-2">ارتقاء وتطور جديد</div>
+            <h2 id="transform-title" class="font-literary text-3xl font-bold mb-2"></h2>
+            <div id="transform-art-container" class="w-full h-76 flex items-center justify-center my-2 anim-transform-in"></div>
+            <p id="transform-desc" class="text-sm text-stone-300 leading-relaxed mb-5"></p>
+            <button id="transform-continue-btn" type="button" class="w-full py-3.5 rounded-full font-bold text-stone-950 bg-amber-300 hover:bg-amber-200 cursor-pointer">
+                مواصلة الرحلة
+            </button>
+        </div>
+    </div>
+
+    <div id="modal-history" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" style="background: rgba(0, 0, 0, 0.52); backdrop-filter: blur(7px);">
+        <div class="glass-panel max-w-3xl w-full rounded-3xl p-5 sm:p-7 flex flex-col max-h-[92vh]">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b" style="border-color: var(--border-subtle);">
+                <h3 class="font-literary text-2xl sm:text-3xl font-bold">سجل المذاكرة والإحصائيات</h3>
+                <button id="history-close-btn" type="button" class="btn-glass interactive-press w-10 h-10 rounded-full flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mb-3">
+                <button type="button" data-range="daily" class="hist-range-btn interactive-press btn-primary py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">يومي</button>
+                <button type="button" data-range="weekly" class="hist-range-btn interactive-press btn-glass py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">أسبوعي</button>
+                <button type="button" data-range="monthly" class="hist-range-btn interactive-press btn-glass py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">شهري</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 mb-4 px-2 py-1.5 rounded-2xl border" style="background: var(--bg-primary); border-color: var(--border-subtle);">
+                <button id="hist-prev-btn" type="button" class="btn-glass interactive-press w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer" title="السابق">‹</button>
+                <div class="text-center flex-1">
+                    <div id="hist-period-title" class="text-xs sm:text-sm font-bold">اليوم</div>
+                    <div id="hist-period-sub" class="text-[11px]" style="color: var(--text-muted);"></div>
+                </div>
+                <button id="hist-next-btn" type="button" class="btn-glass interactive-press w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer" title="التالي">›</button>
+            </div>
+
+            <div id="hist-scroll-body" class="overflow-y-auto custom-scroll space-y-5 pr-1">
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                    <div class="rounded-2xl p-3 border" style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                        <div class="text-xs" style="color: var(--text-muted);">ساعات اليوم</div>
+                        <div id="hist-today-hours" class="text-base sm:text-lg font-bold mt-0.5" dir="ltr">0.00 h</div>
+                    </div>
+                    <div class="rounded-2xl p-3 border" style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                        <div class="text-xs" style="color: var(--text-muted);">ساعات الأسبوع</div>
+                        <div id="hist-week-hours" class="text-base sm:text-lg font-bold mt-0.5" dir="ltr">0.00 h</div>
+                    </div>
+                    <div class="rounded-2xl p-3 border" style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                        <div class="text-xs" style="color: var(--text-muted);">ساعات الشهر</div>
+                        <div id="hist-month-hours" class="text-base sm:text-lg font-bold mt-0.5" dir="ltr">0.00 h</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-2xl p-4 border" style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                        <div class="text-xs font-bold mb-2" style="color: var(--text-secondary);">توزيع الساعات الزمني</div>
+                        <div class="relative h-60">
+                            <canvas id="hist-bar-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl p-4 border flex flex-col items-center justify-between" style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                        <div class="w-full text-xs font-bold mb-1" style="color: var(--text-secondary);">توزيع المواد</div>
+                        <div class="relative flex items-center justify-center w-full my-1">
+                            <canvas id="hist-precision-donut" width="260" height="260" style="width: 230px; height: 230px; max-width: 100%;"></canvas>
+                        </div>
+                        <div id="hist-donut-legend" class="w-full space-y-1.5 mt-2 max-h-28 overflow-y-auto custom-scroll"></div>
+                        <div id="hist-donut-total-footer" class="text-xs sm:text-sm font-bold mt-2 pt-2 border-t w-full text-center" style="border-color: var(--border-subtle);"></div>
+                    </div>
+                </div>
+
+                <div class="d-shape-history">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-sm sm:text-base font-bold">سجل الجلسات</h4>
+                        <span id="hist-sessions-count-badge" class="text-[11px] px-2.5 py-0.5 rounded-full border font-bold" style="border-color: var(--border-subtle); color: var(--text-secondary);">0 جلسة</span>
+                    </div>
+                    <div id="hist-sessions-list" class="space-y-2 max-h-60 overflow-y-auto custom-scroll pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-stages-map" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" style="background: rgba(8, 10, 14, 0.72); backdrop-filter: blur(10px);">
+        <div class="glass-panel max-w-4xl w-full rounded-3xl p-5 sm:p-7 flex flex-col max-h-[92vh]">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b" style="border-color: var(--border-subtle);">
+                <div>
+                    <h3 class="font-literary text-2xl sm:text-3xl font-bold">مسار التطور الأسطوري</h3>
+                    <p class="text-xs" style="color: var(--text-muted);">تطور الشخصية نفسها عبر الاثنتي عشرة مرحلة</p>
+                </div>
+                <button id="stages-map-close-btn" type="button" class="btn-glass w-10 h-10 rounded-full flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div id="stages-map-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-3 gap-y-6 overflow-y-auto custom-scroll px-2 py-2"></div>
+        </div>
+    </div>
+
+    <div id="modal-settings" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px);">
+        <div class="glass-panel max-w-md w-full rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-subtle);">
+                <h3 class="font-literary text-2xl font-bold">الإعدادات</h3>
+                <button id="settings-close-btn" type="button" class="btn-glass w-10 h-10 rounded-full flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <button id="settings-theme-btn" type="button" class="btn-glass w-full py-3 px-4 rounded-2xl text-sm font-bold flex items-center justify-between cursor-pointer">
+                <span>المظهر (ليلي / نهاري)</span>
+                <span id="settings-theme-label">نهاري</span>
+            </button>
+            <button id="settings-effects-btn" type="button" class="btn-glass w-full py-3 px-4 rounded-2xl text-sm font-bold flex items-center justify-between cursor-pointer">
+                <span>المؤثرات الحركية والطاقة</span>
+                <span id="settings-effects-label">مفعّلة</span>
+            </button>
+            <button id="settings-manage-subjects-btn" type="button" class="btn-glass w-full py-3 px-4 rounded-2xl text-sm font-bold text-right cursor-pointer">
+                إدارة المواد الدراسية وألوانها
+            </button>
+            <button id="settings-edit-goals-btn" type="button" class="btn-glass w-full py-3 px-4 rounded-2xl text-sm font-bold text-right cursor-pointer">
+                تعديل أهداف المراحل الـ 12 وساعات المذاكرة
+            </button>
+            <button id="settings-reset-btn" type="button" class="w-full py-3 px-4 rounded-2xl text-sm font-bold border cursor-pointer" style="background: rgba(220,38,38,0.1); border-color: rgba(220,38,38,0.35); color: #dc2626;">
+                إعادة ضبط التطبيق بالكامل
+            </button>
+        </div>
+    </div>
+
+    <div id="modal-subjects" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px);">
+        <div class="glass-panel max-w-md w-full rounded-3xl p-6 flex flex-col max-h-[86vh] space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-subtle);">
+                <h3 class="font-literary text-2xl font-bold">إدارة المواد</h3>
+                <button id="subjects-close-btn" type="button" class="btn-glass w-10 h-10 rounded-full flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div class="space-y-2.5">
+                <input id="subject-name-input" type="text" maxlength="40" placeholder="اسم المادة الجديدة..." class="w-full rounded-2xl px-4 py-2.5 text-sm border outline-none" style="background: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);">
+                <div id="subject-colors-row" class="flex flex-wrap gap-2"></div>
+                <button id="subject-save-btn" type="button" class="btn-primary w-full py-2.5 rounded-full text-sm font-bold cursor-pointer">
+                    حفظ المادة
+                </button>
+            </div>
+            <div id="subjects-manage-list" class="space-y-2 overflow-y-auto custom-scroll pr-1 flex-1"></div>
+        </div>
+    </div>
+
+    <div id="modal-edit-goals" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px);">
+        <div class="glass-panel max-w-lg w-full rounded-3xl p-5 sm:p-6 flex flex-col max-h-[88vh] space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-subtle);">
+                <h3 class="font-literary text-2xl font-bold">إدارة أهداف المراحل</h3>
+                <button id="edit-goals-close-btn" type="button" class="btn-glass w-10 h-10 rounded-full flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <select id="edit-goals-stage-select" class="w-full rounded-2xl px-4 py-2.5 text-sm font-bold border outline-none" style="background: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);"></select>
+            <div class="flex items-center gap-3">
+                <label class="text-xs font-bold shrink-0">هدف المذاكرة اليومي:</label>
+                <input id="edit-goals-hours-input" type="number" min="0.5" max="16" step="0.5" class="w-24 rounded-xl px-3 py-2 text-sm font-bold text-center border outline-none" style="background: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);" dir="ltr">
+                <span class="text-xs">ساعة</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <input id="edit-goals-new-input" type="text" maxlength="140" placeholder="إضافة هدف جديد لهذه المرحلة..." class="flex-1 rounded-2xl px-3.5 py-2.5 text-sm border outline-none" style="background: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);">
+                <button id="edit-goals-add-btn" type="button" class="btn-primary px-4 rounded-2xl text-xs font-bold cursor-pointer">إضافة</button>
+            </div>
+            <div id="edit-goals-list" class="space-y-2 overflow-y-auto custom-scroll pr-1 flex-1"></div>
+        </div>
+    </div>
+
+    <div id="modal-confirm-reset" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(6px);">
+        <div class="glass-panel max-w-sm w-full rounded-3xl p-6 text-center space-y-4">
+            <h3 class="font-literary text-2xl font-bold">تأكيد إعادة الضبط</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+                سيتم مسح جميع مراحل الإعداد، التقدم، والأهداف، وسجل الجلسات والبدء من المرحلة الأولى. هل أنت متأكد؟
+            </p>
+            <div class="flex items-center gap-3">
+                <button id="reset-cancel-btn" type="button" class="btn-glass flex-1 py-2.5 rounded-full text-sm font-bold cursor-pointer">إلغاء</button>
+                <button id="reset-confirm-btn" type="button" class="flex-1 py-2.5 rounded-full text-sm font-bold text-white bg-red-600 hover:bg-red-700 cursor-pointer">نعم، أعد الضبط</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full text-xs sm:text-sm font-bold shadow-lg border" style="background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--border-strong);"></div>
+
+    <script>
+    (function() {
+        'use strict';
+
+        const STAGES_META = [
+            { stage: 1, name: 'الضعف والتشوش', days: 3, desc: 'ضعف شديد وانحناء مع تشويش أسود كثيف يحيط بالشخصية.' },
+            { stage: 2, name: 'بداية الاستيقاظ', days: 3, desc: 'اختفاء التشويش، وقفة طبيعية، وشعر أسود أكبر قليلًا.' },
+            { stage: 3, name: 'بداية الطاقة الزرقاء', days: 3, desc: 'بداية طاقة زرقاء خفيفة جدًا في أطراف الشعر واليدين.' },
+            { stage: 4, name: 'تبلور الأزرق والهالة السوداء', days: 3, desc: 'طاقة زرقاء واضحة في الشعر واليدين، شعر أكبر، وبداية هالة سوداء خفيفة.' },
+            { stage: 5, name: 'هيمنة الطاقة الزرقاء', days: 5, desc: 'زيادة واضحة في الشعر والطاقة والهالة السوداء مع سيطرة اللون الأزرق.' },
+            { stage: 6, name: 'شرارة التحول الأحمر', days: 5, desc: 'ظهور أحمر بنسبة أقل من 10% وسط الأزرق مع زيادة الشعر والهالة السوداء.' },
+            { stage: 7, name: 'المرحلة الانتقالية', days: 5, desc: 'توازن انتقالي بين الأحمر والأزرق مع ارتفاع ملحوظ في القوة والثبات.' },
+            { stage: 8, name: 'انبثاق الأجنحة', days: 5, desc: 'ظهور جناحين صغيرين لأول مرة مع تجاوز الطاقة الحمراء 40%.' },
+            { stage: 9, name: 'سيطرة القوة الحمراء', days: 7, desc: 'الأحمر يسيطر بالكامل، أجنحة وشعر أكبر، وهالة أقوى مع 10% بنفسجي.' },
+            { stage: 10, name: 'تصاعد البنفسجي', days: 7, desc: 'أجنحة وشعر وهالة أكبر مع وصول الطاقة البنفسجية إلى 40%.' },
+            { stage: 11, name: 'الكيان البنفسجي الكامل', days: 7, desc: 'بنفسجي كامل، أجنحة أضخم، وطاقة وهالة سوداء وبنفسجية أقوى بكثير.' },
+            { stage: 12, name: 'القوة الذهبية المطلقة', days: 7, desc: 'تحول ذهبي كامل بشعر لهب ذهبي وهالة ذهبية عظيمة وأجنحة أضخم مع 6 كرات سوداء (3 على كل جانب).' }
+        ];
+
+        const SUBJECT_PALETTE = [
+            '#0ea5e9', '#10b981', '#8b5cf6', '#f59e0b',
+            '#ef4444', '#ec4899', '#14b8a6', '#6366f1'
+        ];
+
+        const MOTIVATIONAL_QUOTES = [
+            'كل دقيقة تركيز تصنع الفارق بين التمني والوصول.',
+            'الثبات اليومي هو السر الذي يحوّل البداية المتعثرة إلى قوة أسطورية.',
+            'لا تنتظر الحماس؛ ابدأ بهدوء وسيتبعك الإنجاز.',
+            'أنت تبني انضباطك سطرًا بعد سطر، وجلسة بعد جلسة.',
+            'المسافة بين مرحلتك الحالية والتي تليها تُقاس بصبرك الآن.',
+            'حافظ على هدوء عقلك؛ المعرفة تُستوعب بالتركيز العميق لا بالعجلة.',
+            'كل ساعة تقضيها بصدق تقرّبك خطوة من النسخة الأقوى منك.',
+            'توقّف المشتتات الآن يعني امتلاكك لوقتك ومستقبلك.',
+            'الاستمرارية الهادئة تهزم الاندفاع المؤقت دائمًا.',
+            'ما دمت في جلستك الآن، فأنت منتصر على التسويف.'
+        ];
+
+        const STORAGE_KEY = 'evolution_journey_app_v1';
+
+        function createDefaultState() {
+            const stagesConfig = STAGES_META.map(m => ({
+                stage: m.stage,
+                dailyStudyHours: m.stage <= 4 ? 1.5 : (m.stage <= 8 ? 2.5 : 3.5),
+                goals: [
+                    { id: `g_${m.stage}_1`, text: m.stage === 1 ? 'إتمام جلسة المذاكرة اليومية بتركيز كامل' : `الالتزام بأهداف المرحلة ${m.stage}`, completedToday: false }
+                ]
+            }));
+            const stageHistory = {};
+            STAGES_META.forEach(m => { stageHistory[m.stage] = { startedAt: null, completedAt: null }; });
+
+            return {
+                schemaVersion: 1,
+                theme: 'dark',
+                onboardingComplete: false,
+                setupStep: 1,
+                currentStage: 1,
+                stageStreakDays: 0,
+                missedDaysConsecutive: 0,
+                lastEvaluatedDate: null,
+                completedDates: [],
+                stageHistory,
+                stagesConfig,
+                subjects: [
+                    { id: 'subj_1', name: 'الرياضيات', color: '#0ea5e9' },
+                    { id: 'subj_2', name: 'العلوم', color: '#10b981' }
+                ],
+                selectedSubjectId: null,
+                sessions: [],
+                lastAlert: null
+            };
+        }
+
+        let AppState = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return createDefaultState();
+                const parsed = JSON.parse(raw);
+                const def = createDefaultState();
+                return Object.assign({}, def, parsed);
+            } catch (e) {
+                return createDefaultState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(AppState));
+            } catch (e) {}
+        }
+
+        function getLocalDateKey(dateObj = new Date()) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseLocalDateKey(key) {
+            const [y, m, d] = key.split('-').map(Number);
+            return new Date(y, m - 1, d, 0, 0, 0, 0);
+        }
+
+        function diffDaysBetweenKeys(olderKey, newerKey) {
+            const d1 = parseLocalDateKey(olderKey);
+            const d2 = parseLocalDateKey(newerKey);
+            return Math.round((d2.getTime() - d1.getTime()) / (1000 * 60 * 60 * 24));
+        }
+
+        /* ============================================================================
+         * محرك الرسم اليدوي بالكرتون والتحبير الفني المتقن v4
+         * مستلهم من تقنيات التحبير اليدوي (Variable Line Weight, Cross-Hatching,
+         * Layered Sketch Strokes, Organic Feathering, Dynamic Aura Plumes)
+         * ============================================================================ */
+        const CharacterCanvasEngine = {
+            mainRafId: null,
+            mainCanvas: null,
+            mainStage: 1,
+            targetIntraProgress: 0,
+            displayIntraProgress: 0,
+            effectsEnabled: true,
+            lastFrameMs: performance.now(),
+            simTime: 0,
+            particles: [],
+            embers: [],
+            scribbles: [],
+            shards: [],
+            ribbons: [],
+            initializedStage: null,
+
+            // أداة مساعدة للرسم اليدوي بحبر متغير السُمك وضربات قلم مزدوجة خفيفة
+            inkStroke(ctx, strokeStyle, baseWidth, doubleLine = true) {
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.strokeStyle = strokeStyle;
+                ctx.lineWidth = baseWidth;
+                ctx.stroke();
+                if (doubleLine) {
+                    ctx.globalAlpha *= 0.36;
+                    ctx.lineWidth = baseWidth * 0.55;
+                    ctx.translate(0.75, -0.65);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            },
+
+            // تظليل السكتش اليدوي المتقاطع (Cross-Hatching) على الملابس والأجنحة
+            drawCrossHatch(ctx, x1, y1, x2, y2, count, len, angle, color, alpha = 0.28) {
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.globalAlpha = alpha;
+                ctx.lineWidth = 1.05;
+                ctx.lineCap = 'round';
+                for (let i = 0; i < count; i++) {
+                    const t = count === 1 ? 0.5 : i / (count - 1);
+                    const px = x1 + (x2 - x1) * t;
+                    const py = y1 + (y2 - y1) * t;
+                    ctx.beginPath();
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(px + Math.cos(angle) * len, py + Math.sin(angle) * len);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            },
+
+            initStageParticles(stage) {
+                const s = Math.max(1, Math.min(12, stage));
+                if (this.initializedStage === s && this.particles.length > 0) return;
+                this.initializedStage = s;
+                this.particles = [];
+                this.embers = [];
+                this.scribbles = [];
+                this.shards = [];
+                this.ribbons = [];
+
+                // المرحلة 1: خطوط تشويش سكتش يدوية كثيفة تحيط بالشخصية وتختفي في المرحلة 2
+                if (s === 1) {
+                    for (let i = 0; i < 52; i++) {
+                        this.scribbles.push({
+                            rx: 26 + (i % 9) * 10.5,
+                            ry: 42 + (i % 7) * 14.5,
+                            rot: (i * 0.39) % Math.PI,
+                            phase: i * 0.62,
+                            speed: 0.6 + (i % 4) * 0.22,
+                            alpha: 0.26 + (i % 3) * 0.11,
+                            wobble: 2.5 + (i % 4) * 1.4
+                        });
+                    }
+                }
+
+                // أشرطة الطاقة اليدوية الملتفة
+                if (s >= 2) {
+                    const ribCount = Math.min(7, 1 + Math.floor(s / 2));
+                    for (let i = 0; i < ribCount; i++) {
+                        this.ribbons.push({
+                            phase: (i / ribCount) * Math.PI * 2,
+                            radiusX: 46 + (i % 3) * 16 + s * 3.3,
+                            heightSpan: 126 + s * 8.5,
+                            speed: 1.15 + (i % 3) * 0.34,
+                            inFront: i % 2 === 1
+                        });
+                    }
+                }
+
+                // شرارات الطاقة اليدوية المتصاعدة
+                const sparkCount = s <= 2 ? 7 : Math.min(58, 12 + s * 3.5);
+                for (let i = 0; i < sparkCount; i++) {
+                    this.particles.push({
+                        xNorm: (Math.random() - 0.5) * 1.48,
+                        yProg: Math.random(),
+                        speed: 0.14 + Math.random() * 0.25 + s * 0.015,
+                        size: 1.1 + Math.random() * (s >= 11 ? 2.5 : 1.8),
+                        phase: Math.random() * Math.PI * 2,
+                        sway: 7 + Math.random() * 14
+                    });
+                }
+
+                // ألسنة اللهب اليدوية المحيطة بالشخصية (3–12)
+                if (s >= 3) {
+                    const plumeCount = Math.min(22, 7 + s);
+                    for (let i = 0; i < plumeCount; i++) {
+                        const spread = (i / Math.max(1, plumeCount - 1)) * 2 - 1;
+                        this.embers.push({
+                            xNorm: spread * 0.88,
+                            hNorm: 0.46 + (1 - Math.abs(spread)) * 0.52 + Math.random() * 0.22,
+                            wNorm: 0.13 + Math.random() * 0.08,
+                            speed: 2.2 + Math.random() * 1.9,
+                            phase: Math.random() * Math.PI * 2,
+                            layer: i % 3
+                        });
+                    }
+                }
+
+                // شظايا طاقة حادة مرسومة بالحبر
+                if (s >= 4) {
+                    const shardCount = Math.min(14, s);
+                    for (let i = 0; i < shardCount; i++) {
+                        const side = i % 2 === 0 ? -1 : 1;
+                        this.shards.push({
+                            xNorm: side * (0.44 + (i % 4) * 0.16),
+                            yNorm: 0.15 + ((i * 0.16) % 0.70),
+                            size: 4.5 + (i % 3) * 3.2,
+                            rot: (i * 0.85) % Math.PI,
+                            phase: i * 1.1
+                        });
+                    }
+                }
+            },
+
+            getPalette(s) {
+                const palettes = {
+                    1:  { aura1: 'rgba(40,38,36,',    aura2: 'rgba(15,14,13,',   blackAura: 0.36, ink: '#1c1917', skin: '#9e968e', skinShade: '#78716c', hairTop: '#1c1917', hairMid: '#121110', hairBot: '#09090b', cloth: '#292524', clothShade: '#1c1917', trim: '#44403c', eye: '#57534e', handGlow: 'rgba(0,0,0,0)',        accent2: null,      wing1: '#292524', wing2: '#09090b', flame1: '#292524', flame2: '#09090b' },
+                    2:  { aura1: 'rgba(87,83,78,',    aura2: 'rgba(41,37,36,',   blackAura: 0.05, ink: '#18181b', skin: '#d8c3b0', skinShade: '#b29782', hairTop: '#27272a', hairMid: '#18181b', hairBot: '#09090b', cloth: '#3f3f46', clothShade: '#27272a', trim: '#52525b', eye: '#52525b', handGlow: 'rgba(0,0,0,0)',        accent2: null,      wing1: '#3f3f46', wing2: '#18181b', flame1: '#52525b', flame2: '#27272a' },
+                    3:  { aura1: 'rgba(96,165,250,',  aura2: 'rgba(59,130,246,', blackAura: 0.05, ink: '#18181b', skin: '#e8ceb8', skinShade: '#c4a38a', hairTop: '#93c5fd', hairMid: '#3b82f6', hairBot: '#18181b', cloth: '#334155', clothShade: '#1e293b', trim: '#475569', eye: '#60a5fa', handGlow: 'rgba(96,165,250,0.48)',  accent2: null,      wing1: '#60a5fa', wing2: '#1e3a8a', flame1: '#93c5fd', flame2: '#3b82f6' },
+                    4:  { aura1: 'rgba(59,130,246,',  aura2: 'rgba(29,78,216,',  blackAura: 0.24, ink: '#141218', skin: '#ead0ba', skinShade: '#c6a58c', hairTop: '#60a5fa', hairMid: '#2563eb', hairBot: '#172554', cloth: '#1e293b', clothShade: '#0f172a', trim: '#3b82f6', eye: '#3b82f6', handGlow: 'rgba(59,130,246,0.78)',  accent2: null,      wing1: '#3b82f6', wing2: '#172554', flame1: '#60a5fa', flame2: '#1d4ed8' },
+                    5:  { aura1: 'rgba(37,99,235,',   aura2: 'rgba(29,78,216,',  blackAura: 0.36, ink: '#111016', skin: '#edd3bd', skinShade: '#c8a78e', hairTop: '#93c5fd', hairMid: '#2563eb', hairBot: '#1e3a8a', cloth: '#1e293b', clothShade: '#0f172a', trim: '#2563eb', eye: '#38bdf8', handGlow: 'rgba(56,189,248,0.90)',  accent2: null,      wing1: '#3b82f6', wing2: '#1e3a8a', flame1: '#60a5fa', flame2: '#2563eb' },
+                    6:  { aura1: 'rgba(59,130,246,',  aura2: 'rgba(220,38,38,',  blackAura: 0.44, ink: '#100e14', skin: '#efd5bf', skinShade: '#caa990', hairTop: '#60a5fa', hairMid: '#2563eb', hairBot: '#1e3a8a', cloth: '#1e293b', clothShade: '#0f172a', trim: '#2563eb', eye: '#60a5fa', handGlow: 'rgba(59,130,246,0.88)',  accent2: '#ef4444', wing1: '#3b82f6', wing2: '#1e293b', flame1: '#60a5fa', flame2: '#ef4444' },
+                    7:  { aura1: 'rgba(220,38,38,',   aura2: 'rgba(59,130,246,', blackAura: 0.50, ink: '#0f0d13', skin: '#f1d7c2', skinShade: '#ccab92', hairTop: '#f87171', hairMid: '#dc2626', hairBot: '#1e3a8a', cloth: '#2e1065', clothShade: '#170836', trim: '#dc2626', eye: '#f87171', handGlow: 'rgba(239,68,68,0.88)',   accent2: '#3b82f6', wing1: '#ef4444', wing2: '#1e3a8a', flame1: '#f87171', flame2: '#3b82f6' },
+                    8:  { aura1: 'rgba(220,38,38,',   aura2: 'rgba(153,27,27,',  blackAura: 0.54, ink: '#0e0c12', skin: '#f3d9c4', skinShade: '#cead94', hairTop: '#f87171', hairMid: '#dc2626', hairBot: '#450a0a', cloth: '#3b0764', clothShade: '#1e0433', trim: '#dc2626', eye: '#ef4444', handGlow: 'rgba(220,38,38,0.88)',   accent2: '#3b82f6', wing1: '#dc2626', wing2: '#450a0a', flame1: '#ef4444', flame2: '#1d4ed8' },
+                    9:  { aura1: 'rgba(220,38,38,',   aura2: 'rgba(147,51,234,', blackAura: 0.58, ink: '#0c0a10', skin: '#f5dbc7', skinShade: '#d0af96', hairTop: '#fca5a5', hairMid: '#dc2626', hairBot: '#7f1d1d', cloth: '#450a0a', clothShade: '#1f0404', trim: '#dc2626', eye: '#f87171', handGlow: 'rgba(239,68,68,0.92)',    accent2: '#a855f7', wing1: '#ef4444', wing2: '#450a0a', flame1: '#ef4444', flame2: '#9333ea' },
+                    10: { aura1: 'rgba(168,85,247,',  aura2: 'rgba(220,38,38,',  blackAura: 0.64, ink: '#0b0910', skin: '#f6ddc9', skinShade: '#d2b198', hairTop: '#d8b4fe', hairMid: '#9333ea', hairBot: '#7f1d1d', cloth: '#3b0764', clothShade: '#1e0333', trim: '#a855f7', eye: '#c084fc', handGlow: 'rgba(168,85,247,0.92)',   accent2: '#ef4444', wing1: '#a855f7', wing2: '#7f1d1d', flame1: '#c084fc', flame2: '#dc2626' },
+                    11: { aura1: 'rgba(147,51,234,',  aura2: 'rgba(88,28,135,',  blackAura: 0.74, ink: '#09070e', skin: '#f8e0cd', skinShade: '#d4b39a', hairTop: '#e9d5ff', hairMid: '#9333ea', hairBot: '#4c1d95', cloth: '#2e1065', clothShade: '#13052b', trim: '#9333ea', eye: '#e9d5ff', handGlow: 'rgba(168,85,247,0.96)',  accent2: null,      wing1: '#9333ea', wing2: '#2e1065', flame1: '#c084fc', flame2: '#6b21a8' },
+                    12: { aura1: 'rgba(250,204,21,',  aura2: 'rgba(245,158,11,', blackAura: 0.48, ink: '#422006', skin: '#fae8d6', skinShade: '#d9b59c', hairTop: '#fef9c3', hairMid: '#facc15', hairBot: '#d97706', cloth: '#78350f', clothShade: '#451a03', trim: '#fde047', eye: '#fef9c3', handGlow: 'rgba(253,224,71,0.98)',  accent2: '#a855f7', wing1: '#fde047', wing2: '#7c3aed', flame1: '#fef9c3', flame2: '#f59e0b' }
+                };
+                return palettes[s] || palettes[1];
+            },
+
+            drawEnergyRibbons(ctx, cx, baseY, scaleFactor, pal, s, t, prog, frontPass) {
+                this.ribbons.forEach((rib, idx) => {
+                    if (rib.inFront !== frontPass) return;
+                    ctx.save();
+                    const alpha = (0.32 + prog * 0.48) * (frontPass ? 0.9 : 0.66);
+                    let col = `${pal.aura1}${alpha})`;
+                    if (s === 6 && idx === 0) col = `rgba(239,68,68,${alpha * 0.78})`;
+                    else if (s === 9 && idx === 0) col = `rgba(168,85,247,${alpha * 0.82})`;
+                    else if (s === 10 && idx % 2 === 0) col = `rgba(220,38,38,${alpha * 0.86})`;
+
+                    ctx.strokeStyle = col;
+                    ctx.lineWidth = (1.9 + prog * 2.3) * scaleFactor;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    const steps = 26;
+                    for (let i = 0; i <= steps; i++) {
+                        const u = i / steps;
+                        const ang = u * Math.PI * 2.5 + t * rib.speed + rib.phase;
+                        const rx = rib.radiusX * (1 - u * 0.24) * scaleFactor;
+                        const x = cx + Math.sin(ang) * rx;
+                        const y = baseY - u * rib.heightSpan * scaleFactor - 12 * scaleFactor;
+                        if (i === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                });
+            },
+
+            drawScene(ctx, w, h, stage, t, intraProg = 1.0) {
+                const s = Math.max(1, Math.min(12, Number(stage) || 1));
+                const prog = Math.max(0, Math.min(1, Number(intraProg)));
+                const animT = this.effectsEnabled ? t : 0.75;
+                this.initStageParticles(s);
+                const pal = this.getPalette(s);
+                const cx = w * 0.5;
+                const baseY = h * 0.89;
+                const scaleFactor = Math.min(w / 360, h / 350);
+
+                const intraScaleBoost = 1 + prog * 0.05;
+                const charScale = (0.64 + (s - 1) * 0.042) * scaleFactor * (s === 12 ? 1.08 : 1.0) * intraScaleBoost;
+                const levitateY = s >= 11 ? Math.sin(animT * 2.0) * (3 + (s - 10) * 2) * scaleFactor : 0;
+                const breathY = this.effectsEnabled ? Math.sin(animT * 2.3) * 1.6 * scaleFactor : 0;
+
+                ctx.clearRect(0, 0, w, h);
+                ctx.save();
+
+                // 1. الهالة السوداء اليدوية المحيطة (تبدأ من المرحلة 4 وتشتد تدريجيًا)
+                if (s >= 4) {
+                    const blackR = (80 + s * 12.5) * scaleFactor * (0.85 + prog * 0.2);
+                    const bGrad = ctx.createRadialGradient(cx, h * 0.5, 10, cx, h * 0.5, blackR);
+                    bGrad.addColorStop(0, `rgba(10, 10, 14, ${pal.blackAura * (0.52 + prog * 0.48)})`);
+                    bGrad.addColorStop(0.62, `rgba(15, 15, 22, ${pal.blackAura * 0.4})`);
+                    bGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                    ctx.fillStyle = bGrad;
+                    ctx.beginPath();
+                    ctx.arc(cx, h * 0.5, blackR, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // خطوط حبر دائرية متقطعة تحيط بالهالة السوداء كرسم الكرتون اليدوي
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(12, 11, 16, ${0.22 + (s - 4) * 0.04})`;
+                    ctx.lineWidth = 1.4 * scaleFactor;
+                    ctx.setLineDash([12 * scaleFactor, 9 * scaleFactor, 4 * scaleFactor, 11 * scaleFactor]);
+                    ctx.beginPath();
+                    ctx.arc(cx, h * 0.49, blackR * 0.68, animT * 0.15, animT * 0.15 + Math.PI * 1.85);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // 2. الهالة اللونية الأساسية المتطورة
+                const auraRadius = (68 + s * 14.5) * scaleFactor * (0.8 + prog * 0.24);
+                const pulse = this.effectsEnabled ? (0.94 + Math.sin(animT * 2.5) * 0.06) : 1;
+                const auraAlpha = (s <= 2 ? 0.16 : (s === 12 ? 0.68 : 0.36)) * (0.45 + prog * 0.65);
+
+                const auraGrad = ctx.createRadialGradient(cx, h * 0.48, 6, cx, h * 0.48, auraRadius * pulse);
+                auraGrad.addColorStop(0, `${pal.aura1}${Math.min(0.9, auraAlpha)})`);
+                auraGrad.addColorStop(0.55, `${pal.aura2}${auraAlpha * 0.56})`);
+                auraGrad.addColorStop(1, `${pal.aura2}0)`);
+                ctx.fillStyle = auraGrad;
+                ctx.beginPath();
+                ctx.arc(cx, h * 0.48, auraRadius * pulse, 0, Math.PI * 2);
+                ctx.fill();
+
+                // المرحلة 12: أشعة شمسية ذهبية مرسومة يدويًا
+                if (s === 12) {
+                    ctx.save();
+                    ctx.translate(cx, h * 0.46);
+                    const rayCount = 18;
+                    ctx.strokeStyle = `rgba(254, 240, 138, ${0.32 + prog * 0.36})`;
+                    ctx.lineWidth = 2.2 * scaleFactor;
+                    ctx.lineCap = 'round';
+                    for (let r = 0; r < rayCount; r++) {
+                        const ang = (r / rayCount) * Math.PI * 2 + animT * 0.18;
+                        const innerR = (42 + (r % 2) * 8) * scaleFactor;
+                        const outerR = (138 + (r % 3) * 14) * scaleFactor;
+                        ctx.beginPath();
+                        ctx.moveTo(Math.cos(ang) * innerR, Math.sin(ang) * innerR);
+                        ctx.lineTo(Math.cos(ang) * outerR, Math.sin(ang) * outerR);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+
+                // المرحلة 1: خطوط سكتش وتشويش أسود كثيف يحيط بالشخصية
+                if (s === 1) {
+                    ctx.save();
+                    ctx.translate(cx, baseY - 92 * charScale);
+                    const scribAlphaScale = 1 - prog * 0.24;
+                    this.scribbles.forEach(sc => {
+                        ctx.save();
+                        ctx.rotate(sc.rot + Math.sin(animT * sc.speed + sc.phase) * 0.09);
+                        ctx.strokeStyle = `rgba(20, 18, 17, ${sc.alpha * scribAlphaScale})`;
+                        ctx.lineWidth = (0.95 + (sc.phase % 1.1)) * scaleFactor;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, sc.rx * scaleFactor, sc.ry * scaleFactor, 0, 0, Math.PI * 1.92);
+                        ctx.stroke();
+                        ctx.restore();
+                    });
+                    ctx.restore();
+                }
+
+                if (this.effectsEnabled && s >= 2) {
+                    this.drawEnergyRibbons(ctx, cx, baseY, scaleFactor, pal, s, animT, prog, false);
+                }
+
+                // 3. ألسنة اللهب اليدوية المحيطة بالشخصية (3–12)
+                if (this.effectsEnabled && s >= 3) {
+                    const flameScaleProg = (s === 3 ? 0.42 : 0.62) + prog * 0.5;
+                    this.embers.forEach(pl => {
+                        const w1 = Math.sin(animT * pl.speed + pl.phase);
+                        const w2 = Math.cos(animT * pl.speed * 1.4 + pl.phase);
+                        const fH = (62 + s * 11.5) * pl.hNorm * scaleFactor * flameScaleProg * (0.88 + w1 * 0.12);
+                        const fW = (21 + s * 2.4) * pl.wNorm * scaleFactor;
+                        const px = cx + pl.xNorm * (68 + s * 4.2) * scaleFactor;
+                        const tipX = px + (w1 * 11 + w2 * 6) * scaleFactor;
+                        const tipY = baseY - fH;
+
+                        const fGrad = ctx.createLinearGradient(px, baseY, tipX, tipY);
+                        fGrad.addColorStop(0, pl.layer === 0 ? pal.flame2 : pal.flame1);
+                        fGrad.addColorStop(0.65, pal.flame1);
+                        fGrad.addColorStop(1, 'rgba(255,255,255,0)');
+
+                        ctx.save();
+                        ctx.globalAlpha = (pl.layer === 2 ? 0.52 : 0.36) * (0.46 + prog * 0.6);
+                        ctx.fillStyle = fGrad;
+                        ctx.beginPath();
+                        ctx.moveTo(px - fW, baseY);
+                        ctx.bezierCurveTo(px - fW * 1.25, baseY - fH * 0.36, tipX - fW * 0.42, baseY - fH * 0.72, tipX, tipY);
+                        ctx.bezierCurveTo(tipX + fW * 0.42, baseY - fH * 0.72, px + fW * 1.25, baseY - fH * 0.36, px + fW, baseY);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        // خط تحبير خفيف لحواف اللهب في المراحل العالية
+                        if (s >= 6 && pl.layer === 2) {
+                            ctx.strokeStyle = pal.flame1;
+                            ctx.lineWidth = 1.0 * scaleFactor;
+                            ctx.stroke();
+                        }
+                        ctx.restore();
+                    });
+                }
+
+                // 4. الأجنحة المرسومة يدويًا بريش متدرج وتظليل حبر (تبدأ صغيرة في 8 وتكبر حتى 12)
+                if (s >= 8) {
+                    const wingSpreadMap = { 8: 0.54, 9: 0.76, 10: 0.96, 11: 1.18, 12: 1.42 };
+                    const wingSpread = (wingSpreadMap[s] || 0.6) * scaleFactor * (0.9 + prog * 0.12);
+                    const flap = this.effectsEnabled ? Math.sin(animT * 2.1) * 0.048 : 0;
+                    const shoulderY = baseY - 138 * charScale + levitateY + breathY;
+
+                    [-1, 1].forEach(side => {
+                        ctx.save();
+                        ctx.translate(cx + side * 14 * charScale, shoulderY);
+                        ctx.scale(side * wingSpread, wingSpread);
+                        ctx.rotate(flap);
+
+                        // طبقة الريش الخلفية (تظليل داكن)
+                        const backGrad = ctx.createLinearGradient(0, -40, 140, 65);
+                        backGrad.addColorStop(0, pal.wing2);
+                        backGrad.addColorStop(1, pal.ink);
+                        const backFeathers = s === 8 ? 4 : (s <= 10 ? 5 : 7);
+                        for (let bf = 0; bf < backFeathers; bf++) {
+                            const fAngle = -0.48 + bf * 0.22;
+                            const fLen = (132 - bf * 9);
+                            const fWid = (17 - bf * 1.0);
+                            ctx.save();
+                            ctx.rotate(fAngle);
+                            ctx.fillStyle = backGrad;
+                            ctx.globalAlpha = 0.76;
+                            ctx.beginPath();
+                            ctx.moveTo(0, 4);
+                            ctx.bezierCurveTo(fLen * 0.35, -fWid, fLen * 0.8, -fWid * 0.5, fLen, 2);
+                            ctx.bezierCurveTo(fLen * 0.75, fWid * 0.65, fLen * 0.3, fWid * 0.55, 0, 8);
+                            ctx.closePath();
+                            ctx.fill();
+                            this.inkStroke(ctx, pal.ink, 1.4, false);
+                            ctx.restore();
+                        }
+
+                        // طبقة الريش الأمامية الرئيسية
+                        const wGrad = ctx.createLinearGradient(0, -45, 155, 60);
+                        wGrad.addColorStop(0, pal.wing1);
+                        wGrad.addColorStop(0.62, pal.wing2);
+                        wGrad.addColorStop(1, s === 12 ? '#fef9c3' : pal.ink);
+
+                        const featherCount = s === 8 ? 5 : (s <= 10 ? 6 : 8);
+                        for (let f = 0; f < featherCount; f++) {
+                            const fAngle = -0.64 + f * 0.21;
+                            const fLen = 152 - f * 10;
+                            const fWid = 19.5 - f * 1.1;
+                            ctx.save();
+                            ctx.rotate(fAngle);
+                            ctx.fillStyle = wGrad;
+                            ctx.globalAlpha = 0.88 + prog * 0.12;
+                            ctx.beginPath();
+                            ctx.moveTo(0, 0);
+                            ctx.bezierCurveTo(fLen * 0.35, -fWid, fLen * 0.8, -fWid * 0.55, fLen, 0);
+                            ctx.bezierCurveTo(fLen * 0.75, fWid * 0.6, fLen * 0.3, fWid * 0.5, 0, 4);
+                            ctx.closePath();
+                            ctx.fill();
+                            this.inkStroke(ctx, pal.ink, 1.75, true);
+
+                            // عرق الريشة اليدوي مع شرشرات صغيرة
+                            ctx.strokeStyle = s === 12 ? 'rgba(255,255,255,0.82)' : 'rgba(255,255,255,0.28)';
+                            ctx.lineWidth = 1.15;
+                            ctx.beginPath();
+                            ctx.moveTo(6, 0);
+                            ctx.lineTo(fLen * 0.88, 0);
+                            ctx.stroke();
+
+                            this.drawCrossHatch(ctx, 18, -3, fLen * 0.65, -2, 6, 7, -0.5, pal.ink, 0.24);
+                            ctx.restore();
+                        }
+                        ctx.restore();
+                    });
+                }
+
+                // 5. الشخصية الرئيسية المرسومة بأسلوب التحبير اليدوي بالكرتون
+                ctx.save();
+                ctx.translate(cx, baseY + levitateY + breathY);
+                ctx.scale(charScale, charScale);
+
+                // ظل أرضي مرسوم بخطوط سكتش
+                ctx.fillStyle = 'rgba(0,0,0,0.24)';
+                ctx.beginPath();
+                ctx.ellipse(0, 2, s === 1 ? 26 : 44, 7.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                this.drawCrossHatch(ctx, -28, 2, 28, 2, 9, 8, 0.2, pal.ink, 0.26);
+
+                // انحناء المرحلة 1 vs وقفة القوة في المراحل 2–12
+                const hunch = s === 1 ? (0.21 - prog * 0.06) : 0;
+                ctx.rotate(hunch);
+
+                // الوشاح الممزق الخفيف المنسدل (من المرحلة 2 فما فوق)
+                if (s >= 2) {
+                    const wave = this.effectsEnabled ? Math.sin(animT * 3.0) * (6 + prog * 5) : 3;
+                    ctx.fillStyle = pal.clothShade;
+
+                    ctx.beginPath();
+                    ctx.moveTo(14, -145);
+                    ctx.bezierCurveTo(44, -154 + wave * 0.7, 74, -140 - wave * 0.7, 92, -146 + wave);
+                    ctx.lineTo(83, -132 + wave);
+                    ctx.bezierCurveTo(62, -128 - wave * 0.5, 38, -138 + wave * 0.5, 14, -139);
+                    ctx.closePath();
+                    ctx.fill();
+                    this.inkStroke(ctx, pal.ink, 2.0, true);
+
+                    // أطراف المعطف الممزقة اليدوية (من المرحلة 4 فما فوق)
+                    if (s >= 4) {
+                        ctx.fillStyle = pal.clothShade;
+                        ctx.beginPath();
+                        ctx.moveTo(-18, -84);
+                        ctx.bezierCurveTo(-45, -54 + wave, -58, -24 + wave, -43, -4);
+                        ctx.lineTo(-29, -14);
+                        ctx.lineTo(-22, -7);
+                        ctx.lineTo(-14, -54);
+
+                        ctx.moveTo(18, -84);
+                        ctx.bezierCurveTo(45, -54 - wave, 58, -24 - wave, 43, -4);
+                        ctx.lineTo(29, -14);
+                        ctx.lineTo(22, -7);
+                        ctx.lineTo(14, -54);
+                        ctx.fill();
+                        this.inkStroke(ctx, pal.ink, 2.0, true);
+                    }
+                }
+
+                // الساقان والبنطال القتالي بتحبير يدوي وتظليل طيات القماش
+                const stance = s === 1 ? 11 : 22;
+                [-1, 1].forEach(side => {
+                    ctx.fillStyle = pal.clothShade;
+                    ctx.beginPath();
+                    ctx.moveTo(side * 4, -76);
+                    ctx.lineTo(side * 18, -76);
+                    ctx.quadraticCurveTo(side * (stance + 9), -44, side * (stance + 5), -24);
+                    ctx.lineTo(side * (stance - 7), -24);
+                    ctx.quadraticCurveTo(side * (stance - 10), -46, side * 4, -76);
+                    ctx.closePath();
+                    ctx.fill();
+                    this.inkStroke(ctx, pal.ink, 2.2, true);
+
+                    // طيات القماش اليدوية عند الركبة
+                    ctx.strokeStyle = pal.ink;
+                    ctx.lineWidth = 1.3;
+                    ctx.beginPath();
+                    ctx.moveTo(side * (stance - 3), -52);
+                    ctx.quadraticCurveTo(side * (stance + 2), -49, side * (stance + 5), -53);
+                    ctx.stroke();
+
+                    // الحذاء اليدوي
+                    ctx.fillStyle = pal.ink;
+                    ctx.beginPath();
+                    ctx.moveTo(side * (stance - 5), -26);
+                    ctx.lineTo(side * (stance + 5), -26);
+                    ctx.lineTo(side * (stance + 8), -2);
+                    ctx.lineTo(side * (stance - 4), -2);
+                    ctx.closePath();
+                    ctx.fill();
+                    this.inkStroke(ctx, pal.ink, 1.9, false);
+                });
+
+                // الجذع القتالي البسيط المظلل بخطوط السكتش المتقاطعة
+                const torsoGrad = ctx.createLinearGradient(-20, -146, 20, -74);
+                torsoGrad.addColorStop(0, pal.cloth);
+                torsoGrad.addColorStop(1, pal.clothShade);
+                ctx.fillStyle = torsoGrad;
+                ctx.beginPath();
+                ctx.moveTo(-21, -144);
+                ctx.lineTo(21, -144);
+                ctx.lineTo(16, -74);
+                ctx.lineTo(-16, -74);
+                ctx.closePath();
+                ctx.fill();
+                this.inkStroke(ctx, pal.ink, 2.3, true);
+
+                // خطوط عضلات الصدر والطيات اليدوية + تظليل السكتش الجانبي
+                ctx.strokeStyle = pal.ink;
+                ctx.lineWidth = 1.35;
+                ctx.beginPath();
+                ctx.moveTo(-12, -124);
+                ctx.quadraticCurveTo(-5, -118, 0, -123);
+                ctx.quadraticCurveTo(5, -118, 12, -124);
+                ctx.moveTo(0, -122);
+                ctx.lineTo(0, -86);
+                ctx.stroke();
+
+                this.drawCrossHatch(ctx, -18, -136, -15, -86, 7, 7, 0.35, pal.ink, 0.32);
+                this.drawCrossHatch(ctx, 18, -136, 15, -86, 7, 7, Math.PI - 0.35, pal.ink, 0.32);
+
+                if (s >= 2) {
+                    ctx.fillStyle = pal.trim;
+                    ctx.fillRect(-16, -84, 32, 7);
+                    ctx.strokeStyle = pal.ink;
+                    ctx.lineWidth = 1.9;
+                    ctx.strokeRect(-16, -84, 32, 7);
+                }
+
+                // الذراعان واليدان مع هالة الطاقة
+                const armSpread = s === 1 ? 18 : 35;
+                [-1, 1].forEach(side => {
+                    ctx.strokeStyle = pal.ink;
+                    ctx.lineWidth = s === 1 ? 5.2 : 7.0;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(side * 20, -138);
+                    ctx.quadraticCurveTo(side * (armSpread + 5), -114, side * armSpread, -86);
+                    ctx.stroke();
+
+                    // خط إضاءة رفيع على الذراع لإعطاء حجم يدوي
+                    ctx.strokeStyle = pal.cloth;
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.moveTo(side * 20, -138);
+                    ctx.quadraticCurveTo(side * (armSpread + 3), -114, side * (armSpread - 1), -88);
+                    ctx.stroke();
+
+                    ctx.fillStyle = s >= 3 ? pal.skin : pal.clothShade;
+                    ctx.beginPath();
+                    ctx.arc(side * armSpread, -84, s === 1 ? 4.2 : 5.2, 0, Math.PI * 2);
+                    ctx.fill();
+                    this.inkStroke(ctx, pal.ink, 1.8, false);
+
+                    if (s >= 3) {
+                        const hgR = (7.5 + s * 1.35) * (0.65 + prog * 0.45);
+                        const hGlow = ctx.createRadialGradient(side * armSpread, -84, 1, side * armSpread, -84, hgR);
+                        hGlow.addColorStop(0, pal.handGlow);
+                        hGlow.addColorStop(1, 'rgba(0,0,0,0)');
+                        ctx.fillStyle = hGlow;
+                        ctx.beginPath();
+                        ctx.arc(side * armSpread, -84, hgR, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+
+                // الرأس والوجه المرسوم يدويًا
+                ctx.save();
+                ctx.translate(0, -168);
+                ctx.rotate(s === 1 ? 0.25 : 0);
+
+                // ظل الرقبة والذقن اليدوي
+                ctx.fillStyle = pal.skinShade;
+                ctx.beginPath();
+                ctx.moveTo(-17, -14);
+                ctx.quadraticCurveTo(-18, 9, 0, 20);
+                ctx.quadraticCurveTo(18, 9, 17, -14);
+                ctx.quadraticCurveTo(0, -27, -17, -14);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = pal.skin;
+                ctx.beginPath();
+                ctx.moveTo(-16, -14);
+                ctx.quadraticCurveTo(-17, 7, 0, 18);
+                ctx.quadraticCurveTo(17, 7, 16, -14);
+                ctx.quadraticCurveTo(0, -26, -16, -14);
+                ctx.closePath();
+                ctx.fill();
+                this.inkStroke(ctx, pal.ink, 2.15, true);
+
+                // العينان التعبيريتان
+                [-1, 1].forEach(side => {
+                    const ex = side * 7.5;
+                    const ey = -1;
+                    ctx.fillStyle = s === 1 ? '#d6d3d1' : '#ffffff';
+                    ctx.beginPath();
+                    ctx.ellipse(ex, ey, 4.4, s === 1 ? 1.9 : 3.2, side * -0.1, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = pal.eye;
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, s === 1 ? 1.8 : 2.8, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (s >= 2) {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(ex - 1, ey - 1, 1.05, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // الحاجب الحاد المرسوم بالحبر
+                    ctx.strokeStyle = pal.ink;
+                    ctx.lineWidth = 2.1;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(ex - 4.8, ey - (s === 1 ? 3.2 : 5.2));
+                    ctx.lineTo(ex + 4.8, ey - (s === 1 ? 2.4 : 3.5));
+                    ctx.stroke();
+                });
+
+                // الشعر: يكبر تدريجيًا في كل مرحلة (1 -> 12)، وتزداد خصلاته وتفاصيله اليدوية
+                const hairScale = 0.84 + (s - 1) * 0.068 + prog * 0.04;
+                const hairSway = this.effectsEnabled ? Math.sin(animT * (2.5 + s * 0.14)) * (s <= 2 ? 0.6 : 3.4) : 0.8;
+
+                ctx.save();
+                ctx.scale(hairScale, hairScale);
+
+                // خصلات خلفية إضافية للشعر في المراحل المتوسطة والعالية
+                if (s >= 4) {
+                    ctx.fillStyle = pal.hairBot;
+                    ctx.beginPath();
+                    ctx.moveTo(-22, -12);
+                    ctx.lineTo(-34 + hairSway * 0.8, -32);
+                    ctx.lineTo(-16, -29);
+                    ctx.lineTo(-12 + hairSway * 0.5, -52);
+                    ctx.lineTo(0, -34);
+                    ctx.lineTo(12 + hairSway * 0.5, -52);
+                    ctx.lineTo(16, -29);
+                    ctx.lineTo(34 + hairSway * 0.8, -32);
+                    ctx.lineTo(22, -12);
+                    ctx.closePath();
+                    ctx.fill();
+                    this.inkStroke(ctx, pal.ink, 1.6 / hairScale, false);
+                }
+
+                // كتلة الشعر الرئيسية بتدرج 3 درجات (إضاءة - وسط - ظل)
+                const hairGrad = ctx.createLinearGradient(0, s === 12 ? -60 : -50, 0, -4);
+                hairGrad.addColorStop(0, pal.hairTop);
+                hairGrad.addColorStop(0.52, pal.hairMid);
+                hairGrad.addColorStop(0.88, pal.hairBot);
+                hairGrad.addColorStop(1, pal.ink);
+                ctx.fillStyle = hairGrad;
+
+                ctx.beginPath();
+                ctx.moveTo(-20, -10);
+                ctx.quadraticCurveTo(-33 + hairSway, -24, -19, -28);
+                ctx.lineTo(-28 + hairSway, -43);
+                ctx.lineTo(-10, -31);
+                ctx.lineTo(0 + hairSway * 0.6, s === 12 ? -60 : -49);
+                ctx.lineTo(10, -31);
+                ctx.lineTo(28 + hairSway, -43);
+                ctx.lineTo(19, -28);
+                ctx.quadraticCurveTo(33 + hairSway, -24, 20, -10);
+                ctx.quadraticCurveTo(8, -18, 0, -11);
+                ctx.quadraticCurveTo(-8, -18, -20, -10);
+                ctx.closePath();
+                ctx.fill();
+                this.inkStroke(ctx, pal.ink, 2.0 / hairScale, true);
+
+                // خطوط لمعان وخصلات حبر داخل الشعر
+                ctx.strokeStyle = s === 12 ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.22)';
+                ctx.lineWidth = 1.2 / hairScale;
+                ctx.beginPath();
+                ctx.moveTo(-6, -20);
+                ctx.lineTo(-14 + hairSway * 0.4, -36);
+                ctx.moveTo(0, -22);
+                ctx.lineTo(0 + hairSway * 0.5, s === 12 ? -48 : -40);
+                ctx.moveTo(6, -20);
+                ctx.lineTo(14 + hairSway * 0.4, -36);
+                ctx.stroke();
+
+                // المرحلة 6: خصلات حمراء (<10%) وسط الشعر الأزرق
+                if (s === 6) {
+                    ctx.fillStyle = '#ef4444';
+                    ctx.beginPath();
+                    ctx.moveTo(-2.5, -32);
+                    ctx.lineTo(0 + hairSway * 0.6, -48);
+                    ctx.lineTo(3.5, -32);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                // المرحلة 12: ألسنة لهب ذهبية تتطاير من قمة الشعر
+                if (s === 12) {
+                    ctx.fillStyle = '#fef08a';
+                    [-12, 0, 12].forEach((fx, fi) => {
+                        const fyOff = Math.sin(animT * 5 + fi) * 4;
+                        ctx.beginPath();
+                        ctx.moveTo(fx - 3, -38);
+                        ctx.quadraticCurveTo(fx + hairSway * 0.5, -56 + fyOff, fx + 2, -64 + fyOff);
+                        ctx.quadraticCurveTo(fx + 5, -50, fx + 3, -38);
+                        ctx.closePath();
+                        ctx.fill();
+                    });
+                }
+                ctx.restore();
+
+                ctx.restore(); // end head
+                ctx.restore(); // end character
+
+                // 6. الطبقة الأمامية: أشرطة الطاقة + شظايا الحبر + الكرات السوداء الـ 6 + الجزيئات
+                if (this.effectsEnabled && s >= 2) {
+                    this.drawEnergyRibbons(ctx, cx, baseY, scaleFactor, pal, s, animT, prog, true);
+                }
+
+                // شظايا طاقة حادة مرسومة بالحبر (4–12)
+                if (this.effectsEnabled && s >= 4) {
+                    this.shards.forEach(sh => {
+                        const sx = cx + sh.xNorm * 125 * scaleFactor;
+                        const sy = baseY - sh.yNorm * 225 * scaleFactor + Math.sin(animT * 2.4 + sh.phase) * 5;
+                        const sz = sh.size * scaleFactor;
+                        ctx.save();
+                        ctx.translate(sx, sy);
+                        ctx.rotate(sh.rot + animT * 0.6);
+                        ctx.fillStyle = `${pal.aura1}0.55)`;
+                        ctx.beginPath();
+                        ctx.moveTo(0, -sz);
+                        ctx.lineTo(sz * 0.45, 0);
+                        ctx.lineTo(0, sz);
+                        ctx.lineTo(-sz * 0.45, 0);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.strokeStyle = pal.ink;
+                        ctx.lineWidth = 1.1;
+                        ctx.stroke();
+                        ctx.restore();
+                    });
+                }
+
+                // المرحلة 12: 6 كرات سوداء كونية محبّرة بدقة (3 على كل جانب)
+                if (s === 12) {
+                    const orbCoords = [
+                        [-0.58, 0.25], [-0.70, 0.48], [-0.56, 0.70],
+                        [ 0.58, 0.25], [ 0.70, 0.48], [ 0.56, 0.70]
+                    ];
+                    const orbR = 13.5 * scaleFactor;
+                    orbCoords.forEach(([oxN, oyN], i) => {
+                        const ox = cx + oxN * 142 * scaleFactor + Math.cos(animT * 1.5 + i) * 3.5;
+                        const oy = baseY - oyN * 220 * scaleFactor + Math.sin(animT * 2.0 + i * 1.2) * 4.5;
+
+                        const oAura = ctx.createRadialGradient(ox, oy, orbR * 0.5, ox, oy, orbR * 1.95);
+                        oAura.addColorStop(0, 'rgba(250, 204, 21, 0.68)');
+                        oAura.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                        ctx.fillStyle = oAura;
+                        ctx.beginPath();
+                        ctx.arc(ox, oy, orbR * 1.95, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        const oGrad = ctx.createRadialGradient(ox - orbR * 0.3, oy - orbR * 0.3, orbR * 0.1, ox, oy, orbR);
+                        oGrad.addColorStop(0, '#52525b');
+                        oGrad.addColorStop(0.45, '#18181b');
+                        oGrad.addColorStop(1, '#050507');
+                        ctx.fillStyle = oGrad;
+                        ctx.beginPath();
+                        ctx.arc(ox, oy, orbR, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.strokeStyle = 'rgba(253, 224, 71, 0.92)';
+                        ctx.lineWidth = 1.7;
+                        ctx.stroke();
+
+                        ctx.fillStyle = 'rgba(255,255,255,0.52)';
+                        ctx.beginPath();
+                        ctx.ellipse(ox - orbR * 0.3, oy - orbR * 0.3, orbR * 0.26, orbR * 0.15, -0.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                }
+
+                if (this.effectsEnabled) {
+                    const pAlphaBoost = 0.42 + prog * 0.58;
+                    this.particles.forEach(p => {
+                        const pProg = (p.yProg + animT * p.speed) % 1;
+                        const px = cx + p.xNorm * 112 * scaleFactor + Math.sin(animT * 2.8 + p.phase) * p.sway * scaleFactor;
+                        const py = baseY - pProg * 238 * scaleFactor;
+                        const alpha = Math.sin(pProg * Math.PI) * (s <= 2 ? 0.3 : 0.85) * pAlphaBoost;
+                        if (alpha > 0.03) {
+                            ctx.fillStyle = `${pal.aura1}${alpha})`;
+                            ctx.beginPath();
+                            ctx.arc(px, py, p.size * scaleFactor * (1 - pProg * 0.4), 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    });
+                }
+
+                ctx.restore();
+            },
+
+            renderStaticCanvas(canvas, stage, intraProg = 1.0) {
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const w = canvas.clientWidth || 120;
+                const h = canvas.clientHeight || 135;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                this.drawScene(ctx, w, h, stage, 1.2, intraProg);
+            },
+
+            startMainLoop(canvas, stage, targetIntraProg = 0) {
+                this.mainCanvas = canvas;
+                this.mainStage = stage;
+                this.targetIntraProgress = Math.max(0, Math.min(1, targetIntraProg));
+                this.initStageParticles(stage);
+                if (this.mainRafId !== null || document.hidden) return;
+                this.lastFrameMs = performance.now();
+                const tick = (now) => {
+                    this.mainRafId = null;
+                    if (document.hidden || !this.mainCanvas || !VIEWS.home.classList.contains('active')) return;
+                    const dt = Math.min((now - this.lastFrameMs) / 1000, 0.05);
+                    this.lastFrameMs = now;
+                    this.simTime += dt;
+                    this.displayIntraProgress += (this.targetIntraProgress - this.displayIntraProgress) * Math.min(1, 2.8 * dt);
+
+                    const w = this.mainCanvas.clientWidth || 380;
+                    const h = this.mainCanvas.clientHeight || 360;
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+                    if (this.mainCanvas.width !== Math.floor(w * dpr) || this.mainCanvas.height !== Math.floor(h * dpr)) {
+                        this.mainCanvas.width = Math.floor(w * dpr);
+                        this.mainCanvas.height = Math.floor(h * dpr);
+                    }
+                    const ctx = this.mainCanvas.getContext('2d');
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    this.drawScene(ctx, w, h, this.mainStage, this.simTime, this.displayIntraProgress);
+                    this.mainRafId = requestAnimationFrame(tick);
+                };
+                this.mainRafId = requestAnimationFrame(tick);
+            },
+
+            stopMainLoop() {
+                if (this.mainRafId !== null) {
+                    cancelAnimationFrame(this.mainRafId);
+                    this.mainRafId = null;
+                }
+            }
+        };
+
+        const VIEWS = {
+            intro: document.getElementById('view-intro'),
+            setup: document.getElementById('view-setup'),
+            home: document.getElementById('view-home'),
+            timer: document.getElementById('view-timer')
+        };
+
+        function switchView(name) {
+            if (name !== 'home') CharacterCanvasEngine.stopMainLoop();
+            Object.keys(VIEWS).forEach(k => {
+                if (k === name) VIEWS[k].classList.add('active');
+                else VIEWS[k].classList.remove('active');
+            });
+        }
+
+        function applyTheme(theme) {
+            AppState.theme = theme === 'light' ? 'light' : 'dark';
+            if (AppState.theme === 'dark') {
+                document.body.classList.add('dark-theme');
+                document.getElementById('home-icon-moon').classList.add('hidden');
+                document.getElementById('home-icon-sun').classList.remove('hidden');
+                document.getElementById('settings-theme-label').textContent = 'ليلي';
+            } else {
+                document.body.classList.remove('dark-theme');
+                document.getElementById('home-icon-sun').classList.add('hidden');
+                document.getElementById('home-icon-moon').classList.remove('hidden');
+                document.getElementById('settings-theme-label').textContent = 'نهاري';
+            }
+            saveState();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('app-toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function renderSetupStep() {
+            const step = AppState.setupStep;
+            const formCard = document.getElementById('setup-stage-form-card');
+            const reviewCard = document.getElementById('setup-review-card');
+
+            const dotsEl = document.getElementById('setup-progress-dots');
+            dotsEl.innerHTML = STAGES_META.map(m => {
+                const isDone = m.stage < step;
+                const isCur = m.stage === step;
+                return `<div class="h-2 rounded-full transition-all" style="background: ${isCur ? 'var(--accent-gold)' : (isDone ? 'var(--btn-primary-bg)' : 'var(--border-subtle)')};"></div>`;
+            }).join('');
+
+            if (step > 12) {
+                formCard.classList.add('hidden');
+                reviewCard.classList.remove('hidden');
+                document.getElementById('setup-stage-title').textContent = 'مراجعة الأهداف الاثنتي عشرة';
+                document.getElementById('setup-stage-subtitle').textContent = 'تحقق من جاهزيتك قبل انطلاق رحلة التطور';
+                document.getElementById('setup-step-badge').textContent = 'المراجعة';
+                renderSetupReviewList();
+                return;
+            }
+
+            formCard.classList.remove('hidden');
+            reviewCard.classList.add('hidden');
+
+            const meta = STAGES_META[step - 1];
+            const cfg = AppState.stagesConfig[step - 1];
+
+            document.getElementById('setup-stage-title').textContent = `المرحلة ${meta.stage} — ${meta.name}`;
+            document.getElementById('setup-stage-subtitle').textContent = meta.stage < 12 ? `أهداف الانتقال إلى المرحلة ${meta.stage + 1}` : 'أهداف تثبيت القوة المطلقة';
+            document.getElementById('setup-step-badge').textContent = `${meta.stage} / 12`;
+            document.getElementById('setup-required-days-label').textContent = `المدة المطلوبة: ${meta.days} أيام متتالية`;
+            document.getElementById('setup-stage-lore').textContent = meta.desc;
+            document.getElementById('setup-stage-mini-art').innerHTML = '<canvas id="setup-mini-canvas" class="w-full h-full"></canvas>';
+            CharacterCanvasEngine.renderStaticCanvas(document.getElementById('setup-mini-canvas'), meta.stage);
+            document.getElementById('setup-daily-hours-input').value = cfg.dailyStudyHours;
+            document.getElementById('setup-prev-btn').disabled = step === 1;
+            document.getElementById('setup-next-btn').textContent = step === 12 ? 'مراجعة المراحل الـ 12' : `حفظ والانتقال للمرحلة ${step + 1}`;
+            document.getElementById('setup-hours-error').classList.add('hidden');
+            document.getElementById('setup-goals-error').classList.add('hidden');
+
+            renderSetupGoalsList(cfg);
+        }
+
+        function renderSetupGoalsList(cfg) {
+            const listEl = document.getElementById('setup-goals-list');
+            if (cfg.goals.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-center py-4" style="color: var(--text-muted);">أضف هدفًا واحدًا على الأقل لهذه المرحلة.</p>`;
+                return;
+            }
+            listEl.innerHTML = cfg.goals.map((g, idx) => `
+                <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border" style="background: var(--bg-primary); border-color: var(--border-subtle);">
+                    <span class="text-xs sm:text-sm font-medium flex-1">${escapeHtml(g.text)}</span>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" data-action="up" data-idx="${idx}" class="btn-glass px-2.5 py-1 rounded-lg text-xs cursor-pointer" ${idx === 0 ? 'disabled' : ''}>▲</button>
+                        <button type="button" data-action="down" data-idx="${idx}" class="btn-glass px-2.5 py-1 rounded-lg text-xs cursor-pointer" ${idx === cfg.goals.length - 1 ? 'disabled' : ''}>▼</button>
+                        <button type="button" data-action="edit" data-idx="${idx}" class="btn-glass px-2.5 py-1 rounded-lg text-xs cursor-pointer">تعديل</button>
+                        <button type="button" data-action="del" data-idx="${idx}" class="px-2.5 py-1 rounded-lg text-xs text-red-500 border border-red-500/30 cursor-pointer">حذف</button>
+                    </div>
+                </div>
+            `).join('');
+
+            listEl.querySelectorAll('button[data-action]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const action = btn.dataset.action;
+                    const idx = Number(btn.dataset.idx);
+                    if (action === 'up' && idx > 0) {
+                        [cfg.goals[idx - 1], cfg.goals[idx]] = [cfg.goals[idx], cfg.goals[idx - 1]];
+                    } else if (action === 'down' && idx < cfg.goals.length - 1) {
+                        [cfg.goals[idx + 1], cfg.goals[idx]] = [cfg.goals[idx], cfg.goals[idx + 1]];
+                    } else if (action === 'del') {
+                        cfg.goals.splice(idx, 1);
+                    } else if (action === 'edit') {
+                        document.getElementById('setup-new-goal-input').value = cfg.goals[idx].text;
+                        cfg.goals.splice(idx, 1);
+                        document.getElementById('setup-new-goal-input').focus();
+                    }
+                    saveState();
+                    renderSetupGoalsList(cfg);
+                });
+            });
+        }
+
+        function renderSetupReviewList() {
+            const container = document.getElementById('setup-review-list');
+            container.innerHTML = AppState.stagesConfig.map((cfg, i) => {
+                const meta = STAGES_META[i];
+                return `
+                <div class="rounded-2xl p-3.5 border flex items-start justify-between gap-3" style="background: var(--bg-primary); border-color: var(--border-subtle);">
+                    <div class="space-y-1">
+                        <div class="text-sm font-bold">المرحلة ${meta.stage}: ${meta.name} (${meta.days} أيام)</div>
+                        <div class="text-xs font-medium" style="color: var(--accent-gold);">هدف المذاكرة اليومي: ${cfg.dailyStudyHours} ساعة</div>
+                        <ul class="text-xs space-y-0.5 list-disc list-inside" style="color: var(--text-secondary);">
+                            ${cfg.goals.map(g => `<li>${escapeHtml(g.text)}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <button type="button" data-jump="${meta.stage}" class="btn-glass px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer shrink-0">تعديل</button>
+                </div>`;
+            }).join('');
+
+            container.querySelectorAll('button[data-jump]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    AppState.setupStep = Number(btn.dataset.jump);
+                    saveState();
+                    renderSetupStep();
+                });
+            });
+        }
+
+        function getLoggedSecondsForDate(dateKey) {
+            return AppState.sessions
+                .filter(s => s.dateKey === dateKey)
+                .reduce((acc, s) => acc + (Number(s.durationSeconds) || 0), 0);
+        }
+
+        function evaluateDailyAndMissedDays() {
+            if (!AppState.onboardingComplete) return;
+            const todayKey = getLocalDateKey();
+
+            if (!AppState.lastEvaluatedDate) {
+                AppState.lastEvaluatedDate = todayKey;
+                if (!AppState.stageHistory[AppState.currentStage].startedAt) {
+                    AppState.stageHistory[AppState.currentStage].startedAt = todayKey;
+                }
+                saveState();
+                return;
+            }
+
+            if (AppState.lastEvaluatedDate !== todayKey) {
+                const gap = diffDaysBetweenKeys(AppState.lastEvaluatedDate, todayKey);
+                const prevCompleted = AppState.completedDates.includes(AppState.lastEvaluatedDate);
+                const missedDays = prevCompleted ? Math.max(0, gap - 1) : gap;
+
+                if (missedDays === 1) {
+                    AppState.stageStreakDays = 0;
+                    AppState.missedDaysConsecutive = 1;
+                    AppState.lastAlert = 'مرّ يوم دون تحقيق شروط الإنجاز؛ توقف التقدم وعاد عداد الاستمرارية للصفر في المرحلة الحالية.';
+                } else if (missedDays >= 2) {
+                    AppState.stageStreakDays = 0;
+                    AppState.missedDaysConsecutive = 0;
+                    if (AppState.currentStage > 1) {
+                        AppState.currentStage -= 1;
+                        AppState.lastAlert = `مرّ يومان متتاليان دون تحقيق شروط الإنجاز؛ انخفضت مرحلة واحدة إلى المرحلة ${AppState.currentStage} (${STAGES_META[AppState.currentStage - 1].name}) مع بقاء أهدافك وسجلك التاريخي محفوظين.`;
+                    } else {
+                        AppState.lastAlert = 'مرّ يومان متتاليان دون تحقيق الشروط؛ ابدأ الاستمرارية من جديد في المرحلة الأولى.';
+                    }
+                }
+
+                const curCfg = AppState.stagesConfig[AppState.currentStage - 1];
+                curCfg.goals.forEach(g => { g.completedToday = false; });
+
+                AppState.lastEvaluatedDate = todayKey;
+                saveState();
+            }
+        }
+
+        function checkTodayQualificationAndAdvance() {
+            if (!AppState.onboardingComplete) return;
+            const todayKey = getLocalDateKey();
+            const curStage = AppState.currentStage;
+            const meta = STAGES_META[curStage - 1];
+            const cfg = AppState.stagesConfig[curStage - 1];
+
+            const todaySec = getLoggedSecondsForDate(todayKey);
+            const requiredSec = cfg.dailyStudyHours * 3600;
+            const allGoalsDone = cfg.goals.length > 0 && cfg.goals.every(g => g.completedToday);
+
+            if (todaySec >= requiredSec && allGoalsDone && !AppState.completedDates.includes(todayKey)) {
+                AppState.completedDates.push(todayKey);
+                AppState.stageStreakDays += 1;
+                AppState.missedDaysConsecutive = 0;
+                AppState.lastAlert = null;
+
+                if (AppState.stageStreakDays >= meta.days) {
+                    AppState.stageHistory[curStage].completedAt = todayKey;
+                    if (curStage < 12) {
+                        const nextStage = curStage + 1;
+                        AppState.currentStage = nextStage;
+                        AppState.stageStreakDays = 0;
+                        AppState.stageHistory[nextStage].startedAt = todayKey;
+                        AppState.stagesConfig[nextStage - 1].goals.forEach(g => { g.completedToday = false; });
+                        saveState();
+                        renderHomeScreen();
+                        showTransformationScene(nextStage);
+                        return;
+                    } else {
+                        showToast('بلغت القمة المطلقة! حافظ على هيبتك الأسطورية.');
+                    }
+                } else {
+                    showToast(`تم احتساب اليوم بنجاح! (${AppState.stageStreakDays} / ${meta.days})`);
+                }
+                saveState();
+            }
+            renderHomeScreen();
+        }
+
+        function showTransformationScene(newStage) {
+            const meta = STAGES_META[newStage - 1];
+            document.getElementById('transform-title').textContent = `المرحلة ${meta.stage}: ${meta.name}`;
+            document.getElementById('transform-desc').textContent = meta.desc;
+            document.getElementById('transform-art-container').innerHTML = '<canvas id="transform-canvas" class="w-full h-full"></canvas>';
+            CharacterCanvasEngine.renderStaticCanvas(document.getElementById('transform-canvas'), newStage);
+            document.getElementById('modal-transformation').classList.remove('hidden');
+        }
+
+        function renderHomeScreen() {
+            evaluateDailyAndMissedDays();
+            const curStage = AppState.currentStage;
+            const meta = STAGES_META[curStage - 1];
+            const cfg = AppState.stagesConfig[curStage - 1];
+            const todayKey = getLocalDateKey();
+
+            const alertBanner = document.getElementById('home-alert-banner');
+            if (AppState.lastAlert) {
+                document.getElementById('home-alert-text').textContent = AppState.lastAlert;
+                alertBanner.classList.remove('hidden');
+            } else {
+                alertBanner.classList.add('hidden');
+            }
+
+            document.getElementById('home-stage-number-label').textContent = `المرحلة ${curStage} من 12`;
+            document.getElementById('home-streak-label').textContent = `أيام مكتملة: ${AppState.stageStreakDays} / ${meta.days}`;
+            document.getElementById('home-stage-name').textContent = meta.name;
+
+            const remainingDays = Math.max(0, meta.days - AppState.stageStreakDays);
+            document.getElementById('home-days-remaining').textContent = remainingDays === 0
+                ? 'أتممت أيام هذه المرحلة بنجاح!'
+                : `المتبقي للانتقال للمرحلة التالية: ${remainingDays} ${remainingDays === 1 ? 'يوم' : (remainingDays === 2 ? 'يومان' : 'أيام')}`;
+
+            const intraDailySec = getLoggedSecondsForDate(todayKey);
+            const intraTargetSec = Math.max(1, (Number(cfg.dailyStudyHours) || 1) * 3600);
+            const intraDailyRatio = Math.min(1, intraDailySec / intraTargetSec);
+            const intraStreakRatio = Math.min(1, AppState.stageStreakDays / Math.max(1, meta.days));
+            const intraProgress = Math.min(1, intraDailyRatio * 0.65 + intraStreakRatio * 0.35);
+            const intraLbl = document.getElementById('home-intra-stage-label');
+            if (intraLbl) intraLbl.textContent = `طاقة المرحلة: ${Math.round(intraProgress * 100)}%`;
+
+            let homeCv = document.getElementById('home-char-canvas');
+            if (!homeCv) {
+                document.getElementById('home-character-stage').innerHTML = '<canvas id="home-char-canvas" class="w-full h-full"></canvas>';
+                homeCv = document.getElementById('home-char-canvas');
+            }
+            CharacterCanvasEngine.startMainLoop(homeCv, curStage, intraProgress);
+
+            const todaySec = getLoggedSecondsForDate(todayKey);
+            const todayHours = todaySec / 3600;
+            const targetHours = Number(cfg.dailyStudyHours) || 0;
+            const hasValidPlan = targetHours > 0;
+            const pct = hasValidPlan ? Math.min(100, Math.round((todayHours / targetHours) * 100)) : 0;
+            const remainingHours = hasValidPlan ? Math.max(0, targetHours - todayHours) : 0;
+
+            document.getElementById('home-plan-percent').textContent = `${pct}%`;
+            document.getElementById('home-daily-study-bar').style.width = `${pct}%`;
+            document.getElementById('home-daily-study-ratio').textContent = hasValidPlan
+                ? `${todayHours.toFixed(2)} / ${targetHours.toFixed(2)} h`
+                : `${todayHours.toFixed(2)} h`;
+            document.getElementById('home-plan-time-left').textContent = hasValidPlan
+                ? (remainingHours > 0 ? `${remainingHours.toFixed(2)} h` : 'مكتمل ✓')
+                : 'غير محدد';
+            document.getElementById('home-plan-days-left').textContent = remainingDays === 0
+                ? '0 يوم'
+                : `${remainingDays} ${remainingDays === 1 ? 'يوم' : (remainingDays === 2 ? 'يومان' : 'أيام')}`;
+
+            const stageStartKey = (AppState.stageHistory[curStage] && AppState.stageHistory[curStage].startedAt) || todayKey;
+            const startObj = parseLocalDateKey(stageStartKey);
+            const endObj = new Date(startObj.getTime() + Math.max(0, meta.days - 1) * 86400000);
+            const fmtShort = (d) => d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+            document.getElementById('home-plan-dates-line').textContent = hasValidPlan
+                ? `خطة المرحلة: من ${fmtShort(startObj)} إلى ${fmtShort(endObj)} (${meta.days} أيام متتالية)`
+                : 'لم يتم تحديد خطة زمنية لهذه المرحلة بعد.';
+
+            const qualifiedToday = AppState.completedDates.includes(todayKey);
+            const qualEl = document.getElementById('home-today-qualify-status');
+            qualEl.textContent = qualifiedToday ? '✓ اكتمل يومك' : (todayHours >= targetHours ? 'أكمل الدوائر لاحتساب اليوم' : 'بانتظار إتمام ساعات المذاكرة');
+            qualEl.style.color = qualifiedToday ? '#10b981' : 'var(--text-muted)';
+
+            const goalsList = document.getElementById('home-goals-list');
+            goalsList.innerHTML = cfg.goals.map((g, idx) => {
+                const isDone = Boolean(g.completedToday);
+                const handCircleSVG = isDone
+                    ? `<svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28"><path d="M14,3 C20.5,2.6 25.2,7.5 24.8,14.2 C24.4,20.8 19.6,25.3 13.5,24.8 C7.2,24.4 2.8,19.4 3.2,13.4 C3.6,7.1 8.4,3.4 14,3 Z" fill="#18181b" stroke="#18181b" stroke-width="1.8"/></svg>`
+                    : `<svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28"><path d="M14,3.2 C20.4,2.8 25,7.8 24.6,14.1 C24.2,20.6 19.3,25.1 13.6,24.7 C7.5,24.2 3,19.1 3.4,13.3 C3.8,7.4 8.6,3.5 14,3.2 Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`;
+
+                return `
+                <button type="button" data-goal-idx="${idx}" class="home-goal-btn w-full flex items-center gap-3 p-2.5 rounded-2xl border text-right cursor-pointer transition-all" style="background: var(--bg-primary); border-color: var(--border-subtle);">
+                    ${handCircleSVG}
+                    <span class="text-xs sm:text-sm font-medium flex-1 ${isDone ? 'line-through opacity-65' : ''}">${escapeHtml(g.text)}</span>
+                </button>`;
+            }).join('');
+
+            goalsList.querySelectorAll('.home-goal-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.dataset.goalIdx);
+                    cfg.goals[idx].completedToday = !cfg.goals[idx].completedToday;
+                    saveState();
+                    checkTodayQualificationAndAdvance();
+                });
+            });
+        }
+
+        const TimerEngine = {
+            isRunning: false,
+            isPaused: false,
+            targetSeconds: 45 * 60,
+            startTimeMs: 0,
+            pausedAccumulatedMs: 0,
+            pauseStartedAtMs: null,
+            elapsedSeconds: 0,
+            goalAlertShown: false,
+            sessionStartDate: null,
+            intervalId: null,
+            rafId: null,
+            lastQuoteIdx: -1
+        };
+
+        function getNonRepeatingQuote() {
+            let idx = Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length);
+            if (idx === TimerEngine.lastQuoteIdx) {
+                idx = (idx + 1) % MOTIVATIONAL_QUOTES.length;
+            }
+            TimerEngine.lastQuoteIdx = idx;
+            return MOTIVATIONAL_QUOTES[idx];
+        }
+
+        function formatHMS(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const h = Math.floor(s / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            const r = s % 60;
+            return [h, m, r].map(v => String(v).padStart(2, '0')).join(':');
+        }
+
+        function renderTimerSubjectChips() {
+            const container = document.getElementById('timer-subjects-chips');
+            const isGen = !AppState.selectedSubjectId;
+            let html = `<button type="button" data-sid="" class="t-subj-chip px-3.5 py-2 rounded-2xl text-xs font-bold border cursor-pointer" style="background: ${isGen ? 'var(--btn-primary-bg)' : 'var(--bg-primary)'}; color: ${isGen ? 'var(--btn-primary-text)' : 'var(--text-primary)'}; border-color: var(--border-subtle);">جلسة عامة</button>`;
+
+            AppState.subjects.forEach(s => {
+                const sel = AppState.selectedSubjectId === s.id;
+                html += `<button type="button" data-sid="${escapeHtml(s.id)}" class="t-subj-chip px-3.5 py-2 rounded-2xl text-xs font-bold border flex items-center gap-1.5 cursor-pointer" style="background: ${sel ? s.color : 'var(--bg-primary)'}; color: ${sel ? '#fff' : 'var(--text-primary)'}; border-color: ${s.color};">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: ${sel ? '#fff' : s.color};"></span>
+                    <span>${escapeHtml(s.name)}</span>
+                </button>`;
+            });
+            container.innerHTML = html;
+            container.querySelectorAll('.t-subj-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    AppState.selectedSubjectId = btn.dataset.sid || null;
+                    saveState();
+                    renderTimerSubjectChips();
+                    updateTimerSubjectHeader();
+                });
+            });
+            updateTimerSubjectHeader();
+        }
+
+        function updateTimerSubjectHeader() {
+            const subj = AppState.subjects.find(s => s.id === AppState.selectedSubjectId);
+            document.getElementById('timer-subject-label').textContent = subj ? subj.name : 'جلسة عامة';
+            document.getElementById('timer-subject-dot').style.backgroundColor = subj ? subj.color : '#78716c';
+        }
+
+        function drawWaterCanvas(now) {
+            if (!TimerEngine.isRunning) return;
+            const canvas = document.getElementById('water-canvas');
+            const ctx = canvas.getContext('2d');
+            const size = canvas.clientWidth || 300;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            if (canvas.width !== size * dpr) {
+                canvas.width = size * dpr;
+                canvas.height = size * dpr;
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, size, size);
+
+            const ratio = Math.min(1, TimerEngine.elapsedSeconds / Math.max(1, TimerEngine.targetSeconds));
+            const baseWaterY = size - ratio * size;
+            const t = now * 0.0022;
+            const waveAmp = TimerEngine.isPaused ? 1.5 : (ratio >= 1 ? 3.5 : 6.5);
+
+            ctx.fillStyle = 'rgba(14, 165, 233, 0.45)';
+            ctx.beginPath();
+            ctx.moveTo(0, size);
+            for (let x = 0; x <= size; x += 6) {
+                const y = baseWaterY + Math.sin(x * 0.025 - t * 0.9) * waveAmp;
+                ctx.lineTo(x, y);
+            }
+            ctx.lineTo(size, size);
+            ctx.closePath();
+            ctx.fill();
+
+            const grad = ctx.createLinearGradient(0, baseWaterY, 0, size);
+            grad.addColorStop(0, 'rgba(56, 189, 248, 0.85)');
+            grad.addColorStop(0.5, 'rgba(2, 132, 199, 0.9)');
+            grad.addColorStop(1, 'rgba(12, 74, 110, 0.96)');
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(0, size);
+            for (let x = 0; x <= size; x += 4) {
+                const y = baseWaterY + Math.sin(x * 0.03 + t) * waveAmp + Math.cos(x * 0.018 - t * 0.6) * (waveAmp * 0.45);
+                ctx.lineTo(x, y);
+            }
+            ctx.lineTo(size, size);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(224, 242, 254, 0.65)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let x = 0; x <= size; x += 4) {
+                const y = baseWaterY + Math.sin(x * 0.03 + t) * waveAmp + Math.cos(x * 0.018 - t * 0.6) * (waveAmp * 0.45);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            TimerEngine.rafId = requestAnimationFrame(drawWaterCanvas);
+        }
+
+        function syncTimerElapsed() {
+            if (!TimerEngine.isRunning) return;
+            const nowMs = Date.now();
+            const activePause = TimerEngine.isPaused && TimerEngine.pauseStartedAtMs ? (nowMs - TimerEngine.pauseStartedAtMs) : 0;
+            const activeMs = nowMs - TimerEngine.startTimeMs - TimerEngine.pausedAccumulatedMs - activePause;
+            TimerEngine.elapsedSeconds = Math.max(0, Math.floor(activeMs / 1000));
+
+            document.getElementById('water-timer-readout').textContent = formatHMS(TimerEngine.elapsedSeconds);
+            if (TimerEngine.elapsedSeconds >= TimerEngine.targetSeconds) {
+                const overtime = TimerEngine.elapsedSeconds - TimerEngine.targetSeconds;
+                const otBadge = document.getElementById('water-overtime-badge');
+                otBadge.textContent = `وقت إضافي: +${formatHMS(overtime)}`;
+                otBadge.classList.remove('hidden');
+
+                if (!TimerEngine.goalAlertShown) {
+                    TimerEngine.goalAlertShown = true;
+                    document.getElementById('timer-goal-alert').classList.remove('hidden');
+                    document.getElementById('timer-live-quote').textContent = 'أتممت هدف الجلسة! يمكنك التوقف الآن أو مواصلة الصعود.';
+                }
+            }
+        }
+
+        function startWaterTimerSession() {
+            const mins = Math.max(1, Number(document.getElementById('timer-custom-minutes-input').value) || 45);
+            TimerEngine.targetSeconds = Math.round(mins * 60);
+            TimerEngine.isRunning = true;
+            TimerEngine.isPaused = false;
+            TimerEngine.startTimeMs = Date.now();
+            TimerEngine.pausedAccumulatedMs = 0;
+            TimerEngine.pauseStartedAtMs = null;
+            TimerEngine.elapsedSeconds = 0;
+            TimerEngine.goalAlertShown = false;
+            TimerEngine.sessionStartDate = new Date();
+
+            document.getElementById('timer-prestart-panel').classList.add('hidden');
+            document.getElementById('timer-active-panel').classList.remove('hidden');
+            document.getElementById('timer-active-panel').classList.add('flex');
+            document.getElementById('water-timer-target-label').textContent = `الهدف: ${formatHMS(TimerEngine.targetSeconds)}`;
+            document.getElementById('water-overtime-badge').classList.add('hidden');
+            document.getElementById('timer-goal-alert').classList.add('hidden');
+            document.getElementById('timer-live-quote').textContent = getNonRepeatingQuote();
+            document.getElementById('timer-pause-resume-btn').textContent = 'إيقاف مؤقت';
+
+            clearInterval(TimerEngine.intervalId);
+            TimerEngine.intervalId = setInterval(() => {
+                syncTimerElapsed();
+                if (!TimerEngine.isPaused && TimerEngine.elapsedSeconds > 0 && TimerEngine.elapsedSeconds % 300 === 0) {
+                    document.getElementById('timer-live-quote').textContent = getNonRepeatingQuote();
+                }
+            }, 250);
+
+            cancelAnimationFrame(TimerEngine.rafId);
+            TimerEngine.rafId = requestAnimationFrame(drawWaterCanvas);
+        }
+
+        function finishAndSaveWaterSession() {
+            if (!TimerEngine.isRunning) return;
+            syncTimerElapsed();
+            const durationSec = TimerEngine.elapsedSeconds;
+            clearInterval(TimerEngine.intervalId);
+            cancelAnimationFrame(TimerEngine.rafId);
+            TimerEngine.isRunning = false;
+
+            if (durationSec >= 5) {
+                const endDate = new Date();
+                const startDate = TimerEngine.sessionStartDate || new Date(endDate.getTime() - durationSec * 1000);
+                const subj = AppState.subjects.find(s => s.id === AppState.selectedSubjectId);
+                AppState.sessions.unshift({
+                    id: `sess_${Date.now()}`,
+                    dateKey: getLocalDateKey(endDate),
+                    dateStr: endDate.toLocaleDateString('ar-EG', { weekday: 'short', month: 'short', day: 'numeric' }),
+                    startTimeStr: startDate.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                    endTimeStr: endDate.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                    timestampMs: endDate.getTime(),
+                    durationSeconds: durationSec,
+                    durationFormatted: formatHMS(durationSec),
+                    completed: durationSec >= TimerEngine.targetSeconds,
+                    subjectId: subj ? subj.id : null,
+                    subjectName: subj ? subj.name : 'جلسة عامة',
+                    subjectColor: subj ? subj.color : '#78716c'
+                });
+                saveState();
+                showToast(`تم حفظ الجلسة (${formatHMS(durationSec)})`);
+            }
+
+            document.getElementById('timer-active-panel').classList.add('hidden');
+            document.getElementById('timer-active-panel').classList.remove('flex');
+            document.getElementById('timer-prestart-panel').classList.remove('hidden');
+            switchView('home');
+            checkTodayQualificationAndAdvance();
+        }
+
+        let barChartInstance = null;
+        let currentHistRange = 'daily';
+        let currentHistAnchor = new Date();
+        let donutAnimRaf = null;
+
+        function formatShortArabicDuration(sec) {
+            const total = Math.max(0, Math.floor(sec));
+            const h = Math.floor(total / 3600);
+            const m = Math.floor((total % 3600) / 60);
+            if (h > 0 && m > 0) return `${h} س و ${m} د`;
+            if (h > 0) return `${h} ${h === 1 ? 'ساعة' : (h === 2 ? 'ساعتان' : 'ساعات')}`;
+            if (m > 0) return `${m} دقيقة`;
+            return `${total} ثانية`;
+        }
+
+        function getContrastTextColor(hex) {
+            const clean = (hex || '#78716c').replace('#', '');
+            if (clean.length !== 6) return '#ffffff';
+            const r = parseInt(clean.slice(0, 2), 16);
+            const g = parseInt(clean.slice(2, 4), 16);
+            const b = parseInt(clean.slice(4, 6), 16);
+            const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return lum > 0.68 ? '#1b1917' : '#ffffff';
+        }
+
+        function fitTextInArc(ctx, text, maxW) {
+            if (ctx.measureText(text).width <= maxW) return text;
+            let trimmed = text;
+            while (trimmed.length > 2 && ctx.measureText(trimmed + '…').width > maxW) {
+                trimmed = trimmed.slice(0, -1);
+            }
+            return trimmed + '…';
+        }
+
+        function drawPrecisionDonutChart(groups, totalSec) {
+            const canvas = document.getElementById('hist-precision-donut');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = 260;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+
+            cancelAnimationFrame(donutAnimRaf);
+            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const duration = reducedMotion ? 0 : 380;
+            const startTime = performance.now();
+
+            const renderFrame = (now) => {
+                const rawP = duration === 0 ? 1 : Math.min(1, (now - startTime) / duration);
+                const easeP = 1 - Math.pow(1 - rawP, 3);
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, size, size);
+
+                const cx = size / 2;
+                const cy = size / 2;
+                const outerR = 114;
+                const innerR = 38;
+                const isDark = AppState.theme === 'dark';
+
+                if (totalSec <= 0 || groups.length === 0) {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, (outerR + innerR) / 2, 0, Math.PI * 2);
+                    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+                    ctx.lineWidth = outerR - innerR;
+                    ctx.stroke();
+                    ctx.fillStyle = isDark ? '#a8a29e' : '#57534e';
+                    ctx.font = 'bold 13px Tajawal, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('لا توجد بيانات', cx, cy);
+                    return;
+                }
+
+                const maxSweep = Math.PI * 2 * easeP;
+                let angleCursor = -Math.PI / 2;
+                const borderCol = isDark ? '#0f1014' : '#f5f2eb';
+
+                groups.forEach(grp => {
+                    const fullSlice = (grp.sec / totalSec) * Math.PI * 2;
+                    const drawnSlice = Math.min(fullSlice, Math.max(0, (-Math.PI / 2 + maxSweep) - angleCursor));
+                    if (drawnSlice <= 0.002) {
+                        angleCursor += fullSlice;
+                        return;
+                    }
+
+                    const startA = angleCursor;
+                    const endA = angleCursor + drawnSlice;
+
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, outerR, startA, endA);
+                    ctx.arc(cx, cy, innerR, endA, startA, true);
+                    ctx.closePath();
+                    ctx.fillStyle = grp.color;
+                    ctx.fill();
+
+                    if (groups.length > 1) {
+                        ctx.strokeStyle = borderCol;
+                        ctx.lineWidth = 2.8;
+                        ctx.lineJoin = 'round';
+                        ctx.stroke();
+                    }
+
+                    if (easeP > 0.88 && fullSlice >= 0.52) {
+                        const midA = angleCursor + fullSlice / 2;
+                        const labelR = innerR + (outerR - innerR) * 0.54;
+                        const lx = cx + Math.cos(midA) * labelR;
+                        const ly = cy + Math.sin(midA) * labelR;
+                        const chordMaxW = Math.max(36, 2 * labelR * Math.sin(Math.min(fullSlice, Math.PI * 0.65) / 2) * 0.78);
+                        const txtCol = getContrastTextColor(grp.color);
+
+                        ctx.save();
+                        ctx.fillStyle = txtCol;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        if (txtCol === '#ffffff') {
+                            ctx.shadowColor = 'rgba(0,0,0,0.45)';
+                            ctx.shadowBlur = 4;
+                        }
+                        ctx.font = 'bold 11.5px Tajawal, sans-serif';
+                        ctx.fillText(fitTextInArc(ctx, grp.name, chordMaxW), lx, ly - 7);
+                        ctx.font = '600 10.5px Tajawal, sans-serif';
+                        ctx.fillText(formatShortArabicDuration(grp.sec), lx, ly + 8);
+                        ctx.restore();
+                    }
+
+                    angleCursor += fullSlice;
+                });
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+                ctx.strokeStyle = borderCol;
+                ctx.lineWidth = 2.6;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? '#171920' : '#f5f2eb';
+                ctx.fill();
+                ctx.strokeStyle = borderCol;
+                ctx.lineWidth = 2.6;
+                ctx.stroke();
+
+                if (rawP < 1) {
+                    donutAnimRaf = requestAnimationFrame(renderFrame);
+                }
+            };
+
+            donutAnimRaf = requestAnimationFrame(renderFrame);
+        }
+
+        function getHistRangeWindow(range, anchor) {
+            const now = new Date();
+            const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+            const anc = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate(), 0, 0, 0, 0);
+
+            if (range === 'daily') {
+                const start = new Date(anc);
+                const end = new Date(anc);
+                end.setHours(23, 59, 59, 999);
+                const isToday = start.getTime() === todayStart.getTime();
+                return {
+                    start, end,
+                    title: isToday ? 'اليوم' : start.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }),
+                    sub: isToday ? start.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
+                    canNext: start.getTime() < todayStart.getTime()
+                };
+            }
+            if (range === 'weekly') {
+                const diff = (anc.getDay() + 1) % 7;
+                const start = new Date(anc);
+                start.setDate(start.getDate() - diff);
+                const end = new Date(start);
+                end.setDate(end.getDate() + 6);
+                end.setHours(23, 59, 59, 999);
+                return {
+                    start, end,
+                    title: `${start.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })} — ${end.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })}`,
+                    sub: 'نطاق الأسبوع',
+                    canNext: end.getTime() < todayStart.getTime()
+                };
+            }
+            const start = new Date(anc.getFullYear(), anc.getMonth(), 1, 0, 0, 0, 0);
+            const end = new Date(anc.getFullYear(), anc.getMonth() + 1, 0, 23, 59, 59, 999);
+            return {
+                start, end,
+                title: start.toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' }),
+                sub: 'نطاق الشهر',
+                canNext: start.getFullYear() < todayStart.getFullYear() || (start.getFullYear() === todayStart.getFullYear() && start.getMonth() < todayStart.getMonth())
+            };
+        }
+
+        function renderHistoryModal() {
+            const bodyEl = document.getElementById('hist-scroll-body');
+            if (bodyEl) {
+                bodyEl.classList.remove('hist-fade-swap');
+                void bodyEl.offsetWidth;
+                bodyEl.classList.add('hist-fade-swap');
+            }
+
+            const now = new Date();
+            const todayKey = getLocalDateKey(now);
+            const weekAgoMs = now.getTime() - 6 * 86400000;
+            const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+            const todaySec = getLoggedSecondsForDate(todayKey);
+            const weekSec = AppState.sessions.filter(s => s.timestampMs >= weekAgoMs).reduce((a, b) => a + b.durationSeconds, 0);
+            const monthSec = AppState.sessions.filter(s => s.timestampMs >= monthStart).reduce((a, b) => a + b.durationSeconds, 0);
+
+            document.getElementById('hist-today-hours').textContent = `${(todaySec / 3600).toFixed(2)} h`;
+            document.getElementById('hist-week-hours').textContent = `${(weekSec / 3600).toFixed(2)} h`;
+            document.getElementById('hist-month-hours').textContent = `${(monthSec / 3600).toFixed(2)} h`;
+
+            const win = getHistRangeWindow(currentHistRange, currentHistAnchor);
+            document.getElementById('hist-period-title').textContent = win.title;
+            document.getElementById('hist-period-sub').textContent = win.sub;
+            document.getElementById('hist-next-btn').disabled = !win.canNext;
+
+            const filtered = AppState.sessions.filter(s => s.timestampMs >= win.start.getTime() && s.timestampMs <= win.end.getTime());
+
+            const barLabels = [];
+            const barValues = [];
+            const daysCount = currentHistRange === 'daily' ? 1 : (currentHistRange === 'weekly' ? 7 : 30);
+            for (let i = daysCount - 1; i >= 0; i--) {
+                const d = new Date(Math.min(win.end.getTime(), now.getTime()) - i * 86400000);
+                const k = getLocalDateKey(d);
+                barLabels.push(d.toLocaleDateString('ar-EG', { month: 'numeric', day: 'numeric' }));
+                barValues.push(Number((getLoggedSecondsForDate(k) / 3600).toFixed(2)));
+            }
+
+            if (barChartInstance) barChartInstance.destroy();
+            barChartInstance = new Chart(document.getElementById('hist-bar-chart'), {
+                type: 'bar',
+                data: {
+                    labels: barLabels,
+                    datasets: [{
+                        label: 'ساعات المذاكرة',
+                        data: barValues,
+                        backgroundColor: '#0ea5e9',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 350 },
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            const subjTotals = new Map();
+            let periodTotalSec = 0;
+            filtered.forEach(s => {
+                const key = s.subjectName || 'جلسة عامة';
+                if (!subjTotals.has(key)) subjTotals.set(key, { name: key, sec: 0, color: s.subjectColor || '#78716c' });
+                subjTotals.get(key).sec += s.durationSeconds;
+                periodTotalSec += s.durationSeconds;
+            });
+
+            const groups = Array.from(subjTotals.values()).sort((a, b) => b.sec - a.sec);
+            drawPrecisionDonutChart(groups, periodTotalSec);
+
+            document.getElementById('hist-donut-legend').innerHTML = groups.map(g => {
+                const pct = periodTotalSec > 0 ? Math.round((g.sec / periodTotalSec) * 100) : 0;
+                return `<div class="flex items-center justify-between text-xs px-2 py-1 rounded-lg" style="background: var(--surface-glass);">
+                    <div class="flex items-center gap-1.5 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${g.color};"></span><span class="truncate font-medium">${escapeHtml(g.name)}</span></div>
+                    <span class="font-bold shrink-0">${formatShortArabicDuration(g.sec)} (${pct}%)</span>
+                </div>`;
+            }).join('');
+
+            document.getElementById('hist-donut-total-footer').textContent = periodTotalSec > 0
+                ? `المجموع: ${formatShortArabicDuration(periodTotalSec)}`
+                : 'المجموع: 0 دقيقة';
+
+            document.getElementById('hist-sessions-count-badge').textContent = `${filtered.length} جلسة`;
+            const listEl = document.getElementById('hist-sessions-list');
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-center py-6" style="color: var(--text-muted);">لم تُسجّل جلسات في هذه الفترة.</p>`;
+            } else {
+                listEl.innerHTML = filtered.slice(0, 40).map(s => `
+                    <div class="flex items-center justify-between p-3 rounded-2xl border" style="background: var(--bg-primary); border-color: var(--border-subtle); border-right: 4px solid ${s.subjectColor || '#78716c'};">
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold">${escapeHtml(s.subjectName || 'جلسة عامة')}</div>
+                            <div class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(s.dateStr)} • ${escapeHtml(s.startTimeStr)} — ${escapeHtml(s.endTimeStr)}</div>
+                        </div>
+                        <div class="text-sm font-bold" dir="ltr">${escapeHtml(s.durationFormatted)}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        let draftSubjectColor = SUBJECT_PALETTE[0];
+
+        function renderSubjectsModal() {
+            const colorsRow = document.getElementById('subject-colors-row');
+            colorsRow.innerHTML = SUBJECT_PALETTE.map(c => `
+                <button type="button" data-c="${c}" class="w-8 h-8 rounded-full border-2 cursor-pointer" style="background: ${c}; border-color: ${draftSubjectColor === c ? 'var(--text-primary)' : 'transparent'};"></button>
+            `).join('');
+            colorsRow.querySelectorAll('button').forEach(b => {
+                b.addEventListener('click', () => {
+                    draftSubjectColor = b.dataset.c;
+                    renderSubjectsModal();
+                });
+            });
+
+            const list = document.getElementById('subjects-manage-list');
+            list.innerHTML = AppState.subjects.map(s => `
+                <div class="flex items-center justify-between p-2.5 rounded-2xl border" style="background: var(--bg-primary); border-color: var(--border-subtle);">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded-full" style="background: ${s.color};"></span>
+                        <span class="text-sm font-bold">${escapeHtml(s.name)}</span>
+                    </div>
+                    <button type="button" data-del-subj="${escapeHtml(s.id)}" class="text-xs text-red-500 px-2.5 py-1 rounded-lg border border-red-500/30 cursor-pointer">حذف</button>
+                </div>
+            `).join('');
+            list.querySelectorAll('button[data-del-subj]').forEach(b => {
+                b.addEventListener('click', () => {
+                    const id = b.dataset.delSubj;
+                    AppState.subjects = AppState.subjects.filter(x => x.id !== id);
+                    if (AppState.selectedSubjectId === id) AppState.selectedSubjectId = null;
+                    saveState();
+                    renderSubjectsModal();
+                    renderTimerSubjectChips();
+                });
+            });
+        }
+
+        function renderEditGoalsModal() {
+            const sel = document.getElementById('edit-goals-stage-select');
+            if (!sel.options.length) {
+                sel.innerHTML = STAGES_META.map(m => `<option value="${m.stage}">المرحلة ${m.stage}: ${m.name}</option>`).join('');
+                sel.value = String(AppState.currentStage);
+            }
+            const st = Number(sel.value) || 1;
+            const cfg = AppState.stagesConfig[st - 1];
+            document.getElementById('edit-goals-hours-input').value = cfg.dailyStudyHours;
+
+            const listEl = document.getElementById('edit-goals-list');
+            listEl.innerHTML = cfg.goals.map((g, idx) => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border" style="background: var(--bg-primary); border-color: var(--border-subtle);">
+                    <span class="text-xs sm:text-sm flex-1">${escapeHtml(g.text)}</span>
+                    <button type="button" data-del-g="${idx}" class="text-xs text-red-500 px-2.5 py-1 rounded-lg border border-red-500/30 cursor-pointer">حذف</button>
+                </div>
+            `).join('');
+            listEl.querySelectorAll('button[data-del-g]').forEach(b => {
+                b.addEventListener('click', () => {
+                    if (cfg.goals.length <= 1) {
+                        showToast('يجب الإبقاء على هدف واحد على الأقل');
+                        return;
+                    }
+                    cfg.goals.splice(Number(b.dataset.delG), 1);
+                    saveState();
+                    renderEditGoalsModal();
+                    renderHomeScreen();
+                });
+            });
+        }
+
+        function renderStagesMapModal() {
+            const grid = document.getElementById('stages-map-grid');
+            grid.innerHTML = STAGES_META.map(m => {
+                const isCurrent = m.stage === AppState.currentStage;
+                const isUnlocked = m.stage <= AppState.currentStage;
+                return `
+                <div class="relative flex flex-col items-center text-center py-2 transition-opacity" style="opacity: ${isUnlocked ? '1' : '0.52'};">
+                    <span class="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full mb-1 ${isCurrent ? 'bg-amber-400 text-stone-950' : ''}" style="${isCurrent ? '' : 'color: var(--text-muted);'}">${m.stage}</span>
+                    <canvas data-map-stage="${m.stage}" class="w-32 h-36 sm:w-36 sm:h-40"></canvas>
+                    <div class="text-xs font-bold mt-0.5 ${isCurrent ? 'text-amber-400' : ''}">${m.name}</div>
+                    <div class="text-[10px]" style="color: var(--text-muted);">${m.days} أيام</div>
+                </div>`;
+            }).join('');
+            grid.querySelectorAll('canvas[data-map-stage]').forEach(cv => {
+                CharacterCanvasEngine.renderStaticCanvas(cv, Number(cv.dataset.mapStage));
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        document.getElementById('intro-start-setup-btn').addEventListener('click', () => {
+            switchView('setup');
+            renderSetupStep();
+        });
+
+        document.getElementById('setup-add-goal-btn').addEventListener('click', () => {
+            const input = document.getElementById('setup-new-goal-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const cfg = AppState.stagesConfig[AppState.setupStep - 1];
+            cfg.goals.push({ id: `g_${AppState.setupStep}_${Date.now()}`, text, completedToday: false });
+            input.value = '';
+            document.getElementById('setup-goals-error').classList.add('hidden');
+            saveState();
+            renderSetupGoalsList(cfg);
+        });
+
+        document.getElementById('setup-new-goal-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); document.getElementById('setup-add-goal-btn').click(); }
+        });
+
+        document.getElementById('setup-daily-hours-input').addEventListener('input', (e) => {
+            const val = Number(e.target.value);
+            if (val > 0) {
+                AppState.stagesConfig[AppState.setupStep - 1].dailyStudyHours = val;
+                saveState();
+            }
+        });
+
+        document.getElementById('setup-prev-btn').addEventListener('click', () => {
+            if (AppState.setupStep > 1) {
+                AppState.setupStep -= 1;
+                saveState();
+                renderSetupStep();
+            }
+        });
+
+        document.getElementById('setup-next-btn').addEventListener('click', () => {
+            const step = AppState.setupStep;
+            const cfg = AppState.stagesConfig[step - 1];
+            const hours = Number(document.getElementById('setup-daily-hours-input').value);
+            if (!Number.isFinite(hours) || hours <= 0) {
+                const err = document.getElementById('setup-hours-error');
+                err.textContent = 'يرجى تحديد عدد ساعات مذاكرة يومي صالح أكبر من 0.';
+                err.classList.remove('hidden');
+                return;
+            }
+            if (cfg.goals.length === 0) {
+                const err = document.getElementById('setup-goals-error');
+                err.textContent = 'يرجى إضافة هدف واحد على الأقل للمرحلة.';
+                err.classList.remove('hidden');
+                return;
+            }
+            cfg.dailyStudyHours = hours;
+            AppState.setupStep = step + 1;
+            saveState();
+            renderSetupStep();
+        });
+
+        document.getElementById('setup-review-back-btn').addEventListener('click', () => {
+            AppState.setupStep = 12;
+            saveState();
+            renderSetupStep();
+        });
+
+        document.getElementById('setup-launch-journey-btn').addEventListener('click', () => {
+            AppState.onboardingComplete = true;
+            AppState.currentStage = 1;
+            AppState.stageStreakDays = 0;
+            AppState.lastEvaluatedDate = getLocalDateKey();
+            AppState.stageHistory[1].startedAt = getLocalDateKey();
+            saveState();
+            switchView('home');
+            renderHomeScreen();
+        });
+
+        document.getElementById('home-theme-btn').addEventListener('click', () => applyTheme(AppState.theme === 'dark' ? 'light' : 'dark'));
+        document.getElementById('home-alert-dismiss-btn').addEventListener('click', () => {
+            AppState.lastAlert = null;
+            saveState();
+            document.getElementById('home-alert-banner').classList.add('hidden');
+        });
+        document.getElementById('home-start-study-btn').addEventListener('click', () => {
+            document.getElementById('timer-pre-quote').textContent = getNonRepeatingQuote();
+            renderTimerSubjectChips();
+            switchView('timer');
+        });
+        document.getElementById('home-history-btn').addEventListener('click', () => {
+            document.getElementById('modal-history').classList.remove('hidden');
+            renderHistoryModal();
+        });
+        document.getElementById('home-stages-map-btn').addEventListener('click', () => {
+            renderStagesMapModal();
+            document.getElementById('modal-stages-map').classList.remove('hidden');
+        });
+        document.getElementById('home-settings-btn').addEventListener('click', () => {
+            document.getElementById('modal-settings').classList.remove('hidden');
+        });
+
+        document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('timer-custom-minutes-input').value = btn.dataset.mins;
+            });
+        });
+        document.getElementById('timer-back-home-btn').addEventListener('click', () => {
+            if (TimerEngine.isRunning) {
+                showToast('أنهِ الجلسة لحفظ وقتك أو تابع المذاكرة.');
+                return;
+            }
+            switchView('home');
+            renderHomeScreen();
+        });
+        document.getElementById('timer-manage-subjects-btn').addEventListener('click', () => {
+            renderSubjectsModal();
+            document.getElementById('modal-subjects').classList.remove('hidden');
+        });
+        document.getElementById('timer-start-session-btn').addEventListener('click', startWaterTimerSession);
+        document.getElementById('timer-pause-resume-btn').addEventListener('click', () => {
+            if (!TimerEngine.isRunning) return;
+            if (!TimerEngine.isPaused) {
+                TimerEngine.isPaused = true;
+                TimerEngine.pauseStartedAtMs = Date.now();
+                document.getElementById('timer-pause-resume-btn').textContent = 'استئناف';
+            } else {
+                if (TimerEngine.pauseStartedAtMs) {
+                    TimerEngine.pausedAccumulatedMs += (Date.now() - TimerEngine.pauseStartedAtMs);
+                    TimerEngine.pauseStartedAtMs = null;
+                }
+                TimerEngine.isPaused = false;
+                document.getElementById('timer-pause-resume-btn').textContent = 'إيقاف مؤقت';
+            }
+        });
+        document.getElementById('timer-finish-btn').addEventListener('click', finishAndSaveWaterSession);
+
+        document.getElementById('transform-continue-btn').addEventListener('click', () => {
+            document.getElementById('modal-transformation').classList.add('hidden');
+        });
+        document.getElementById('history-close-btn').addEventListener('click', () => {
+            document.getElementById('modal-history').classList.add('hidden');
+        });
+        document.getElementById('hist-prev-btn').addEventListener('click', () => {
+            if (currentHistRange === 'daily') currentHistAnchor.setDate(currentHistAnchor.getDate() - 1);
+            else if (currentHistRange === 'weekly') currentHistAnchor.setDate(currentHistAnchor.getDate() - 7);
+            else currentHistAnchor.setMonth(currentHistAnchor.getMonth() - 1);
+            renderHistoryModal();
+        });
+        document.getElementById('hist-next-btn').addEventListener('click', () => {
+            const win = getHistRangeWindow(currentHistRange, currentHistAnchor);
+            if (!win.canNext) return;
+            if (currentHistRange === 'daily') currentHistAnchor.setDate(currentHistAnchor.getDate() + 1);
+            else if (currentHistRange === 'weekly') currentHistAnchor.setDate(currentHistAnchor.getDate() + 7);
+            else currentHistAnchor.setMonth(currentHistAnchor.getMonth() + 1);
+            renderHistoryModal();
+        });
+        document.querySelectorAll('.hist-range-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentHistRange = btn.dataset.range;
+                currentHistAnchor = new Date();
+                document.querySelectorAll('.hist-range-btn').forEach(b => {
+                    b.className = b === btn
+                        ? 'hist-range-btn btn-primary py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer'
+                        : 'hist-range-btn btn-glass py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer';
+                });
+                renderHistoryModal();
+            });
+        });
+        document.getElementById('stages-map-close-btn').addEventListener('click', () => {
+            document.getElementById('modal-stages-map').classList.add('hidden');
+        });
+        document.getElementById('settings-close-btn').addEventListener('click', () => {
+            document.getElementById('modal-settings').classList.add('hidden');
+        });
+        document.getElementById('settings-theme-btn').addEventListener('click', () => applyTheme(AppState.theme === 'dark' ? 'light' : 'dark'));
+        document.getElementById('settings-effects-btn').addEventListener('click', () => {
+            CharacterCanvasEngine.effectsEnabled = !CharacterCanvasEngine.effectsEnabled;
+            document.getElementById('settings-effects-label').textContent = CharacterCanvasEngine.effectsEnabled ? 'مفعّلة' : 'ساكنة';
+        });
+        document.getElementById('settings-manage-subjects-btn').addEventListener('click', () => {
+            document.getElementById('modal-settings').classList.add('hidden');
+            renderSubjectsModal();
+            document.getElementById('modal-subjects').classList.remove('hidden');
+        });
+        document.getElementById('settings-edit-goals-btn').addEventListener('click', () => {
+            document.getElementById('modal-settings').classList.add('hidden');
+            renderEditGoalsModal();
+            document.getElementById('modal-edit-goals').classList.remove('hidden');
+        });
+        document.getElementById('settings-reset-btn').addEventListener('click', () => {
+            document.getElementById('modal-settings').classList.add('hidden');
+            document.getElementById('modal-confirm-reset').classList.remove('hidden');
+        });
+        document.getElementById('reset-cancel-btn').addEventListener('click', () => {
+            document.getElementById('modal-confirm-reset').classList.add('hidden');
+        });
+        document.getElementById('reset-confirm-btn').addEventListener('click', () => {
+            AppState = createDefaultState();
+            saveState();
+            document.getElementById('modal-confirm-reset').classList.add('hidden');
+            applyTheme(AppState.theme);
+            switchView('intro');
+            showToast('تمت إعادة ضبط التطبيق بالكامل.');
+        });
+
+        document.getElementById('subjects-close-btn').addEventListener('click', () => {
+            document.getElementById('modal-subjects').classList.add('hidden');
+        });
+        document.getElementById('subject-save-btn').addEventListener('click', () => {
+            const name = document.getElementById('subject-name-input').value.trim();
+            if (!name) return;
+            AppState.subjects.push({ id: `subj_${Date.now()}`, name, color: draftSubjectColor });
+            document.getElementById('subject-name-input').value = '';
+            saveState();
+            renderSubjectsModal();
+            renderTimerSubjectChips();
+        });
+
+        document.getElementById('edit-goals-close-btn').addEventListener('click', () => {
+            document.getElementById('modal-edit-goals').classList.add('hidden');
+        });
+        document.getElementById('edit-goals-stage-select').addEventListener('change', renderEditGoalsModal);
+        document.getElementById('edit-goals-hours-input').addEventListener('input', (e) => {
+            const st = Number(document.getElementById('edit-goals-stage-select').value) || 1;
+            const v = Number(e.target.value);
+            if (v > 0) {
+                AppState.stagesConfig[st - 1].dailyStudyHours = v;
+                saveState();
+                renderHomeScreen();
+            }
+        });
+        document.getElementById('edit-goals-add-btn').addEventListener('click', () => {
+            const st = Number(document.getElementById('edit-goals-stage-select').value) || 1;
+            const text = document.getElementById('edit-goals-new-input').value.trim();
+            if (!text) return;
+            AppState.stagesConfig[st - 1].goals.push({ id: `g_${st}_${Date.now()}`, text, completedToday: false });
+            document.getElementById('edit-goals-new-input').value = '';
+            saveState();
+            renderEditGoalsModal();
+            renderHomeScreen();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                CharacterCanvasEngine.stopMainLoop();
+            } else {
+                if (TimerEngine.isRunning) syncTimerElapsed();
+                const homeCv = document.getElementById('home-char-canvas');
+                if (homeCv && VIEWS.home.classList.contains('active')) {
+                    CharacterCanvasEngine.startMainLoop(homeCv, AppState.currentStage);
+                }
+            }
+        });
+
+        applyTheme(AppState.theme);
+        document.getElementById('intro-preview-art').innerHTML = '<canvas id="intro-preview-canvas" class="w-full h-full"></canvas>';
+        CharacterCanvasEngine.renderStaticCanvas(document.getElementById('intro-preview-canvas'), 12);
+        if (AppState.onboardingComplete) {
+            switchView('home');
+            renderHomeScreen();
+        } else {
+            switchView('intro');
+        }
+    })();
+    </script>
+</body>
+</html>
